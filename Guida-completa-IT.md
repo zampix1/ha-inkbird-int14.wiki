@@ -1,0 +1,208 @@
+# Guida completa IT
+
+Questa pagina spiega come usare `ha-inkbird-int14` con Home Assistant e cosa aspettarsi realisticamente dall'integrazione.
+
+## Modello supportato
+
+Il target principale e' Inkbird INT-14 / INT-14-BW, cioe' la station con sonde wireless e supporto Wi-Fi/Bluetooth.
+
+La parte piu' importante e' che il firmware puo' cambiare comportamento in base a:
+
+- versione hardware;
+- versione firmware;
+- stato Wi-Fi della station;
+- distanza dal Bluetooth adapter o da un Bluetooth proxy;
+- carica della station e delle sonde;
+- sonde inserite, in carica o scollegate.
+
+Se hai un modello vicino ma non identico, apri una Discussion con modello esatto, versione firmware e sintomi.
+
+## Architettura
+
+L'integrazione e' `hybrid/local-first`.
+
+In modalita' normale prova a usare prima i canali locali:
+
+- BLE locale per snapshot, stato, batteria e comandi supportati;
+- Tuya LAN locale per letture Wi-Fi e scritture mappate quando configuri `host`, `device_id` e `local_key`;
+- cloud history opzionale solo per storico DP109.
+
+Non ci sono write cloud. Non c'e' cloud live completo.
+
+## Installazione HACS
+
+1. Apri HACS.
+2. Vai in Custom repositories.
+3. Aggiungi:
+
+```text
+https://github.com/zampix1/ha-inkbird-int14
+```
+
+4. Categoria: Integration.
+5. Installa.
+6. Riavvia Home Assistant.
+7. Aggiungi l'integrazione da Settings -> Devices & services.
+
+## Configurazione BLE
+
+BLE non richiede account cloud ne' local key.
+
+Serve pero' che Home Assistant riesca a vedere la station:
+
+- Bluetooth adapter USB collegato a Home Assistant;
+- oppure ESPHome Bluetooth proxy vicino al termometro;
+- oppure altro proxy Bluetooth supportato da Home Assistant.
+
+Se il rack/server e' lontano dalla cucina/barbecue, un ESPHome Bluetooth proxy vicino al termometro spesso e' piu' utile del dongle USB nel server.
+
+## Autenticazione BLE
+
+Le sessioni BLE eseguono un challenge/response locale prima di snapshot e readback dei comandi.
+
+Questo non usa credenziali utente. Serve solo a portare la sessione BLE nello stato atteso dalla station.
+
+Entita' diagnostiche utili:
+
+- `BLE Auth OK`;
+- `Last BLE Auth Error`;
+- `Last BLE Auth Ack`;
+- `Last BLE Auth Request Epoch`;
+- `Last BLE Auth Ack Epoch`.
+
+Se `BLE Auth OK` e' `True`, la sessione locale e' stata autenticata.
+
+## Configurazione Tuya LAN
+
+Per usare la station via Wi-Fi locale devi fornire:
+
+- host o IP della station;
+- device ID;
+- local key;
+- protocol version, di solito `3.5`;
+- poll interval.
+
+Questi valori sono personali e non devono essere pubblicati in issue o screenshot.
+
+La LAN e' utile per polling stabile quando la station e' connessa al Wi-Fi. In `Auto`, l'integrazione preferisce LAN se e' configurata in modo completo.
+
+## Modalita' trasporto
+
+`Auto`
+
+Usa la scelta piu' sensata. Se LAN e' configurata, tende a usare LAN per non tenere BLE continuamente attivo.
+
+`BLE only`
+
+Forza BLE per snapshot e comandi locali supportati. Utile per test o quando vuoi verificare la parte Bluetooth.
+
+`Wi-Fi LAN only`
+
+Usa solo Tuya LAN locale. Richiede host, device ID e local key corretti.
+
+`Wi-Fi cloud only`
+
+Usa solo lo storico cloud sperimentale e read-only, se configurato.
+
+## Entita' principali
+
+L'integrazione espone normalmente:
+
+- temperatura station/base;
+- temperatura core delle sonde 1-4;
+- temperatura ambiente delle sonde 1-4 quando disponibile;
+- stato connessione/charging/paired delle sonde;
+- batteria station;
+- batteria sonde quando la station la riporta;
+- stato trasporto attivo;
+- stato LAN/cloud/BLE;
+- target high/low;
+- timer;
+- pre-alarm;
+- calibrazione;
+- unita' C/F;
+- backlight/display.
+
+Molte entita' grezze o fragili sono diagnostiche o disabilitate di default.
+
+## Batteria sonde al 100%
+
+Durante i test locali autenticati la station puo' continuare a riportare le sonde al 100% anche quando e' improbabile che siano tutte realmente al 100%.
+
+Per questo l'integrazione:
+
+- mantiene il valore numerico quando il dato e' fresco;
+- non nasconde il valore;
+- aggiunge `Battery Report Quality`;
+- aggiunge sensori/binary sensor diagnostici `suspect`.
+
+Se vedi `suspect_probe_100_plateau`, significa che la station ha riportato un plateau sospetto, non che Home Assistant abbia corretto o inventato un valore.
+
+## Scritture supportate
+
+Le scritture locali usano LAN quando disponibile e BLE quando il trasporto lo consente.
+
+Comandi previsti:
+
+- unita' C/F;
+- display/backlight;
+- target temperatura;
+- pre-alarm;
+- timer;
+- timer reset;
+- calibrazione.
+
+Le scritture possono dipendere dal firmware e dallo stato radio. Dopo una scrittura, controlla il readback o la UI della station.
+
+## Cloud history sperimentale
+
+La parte cloud e':
+
+- opzionale;
+- disabilitata di default;
+- solo read-only;
+- limitata allo storico DP109;
+- non usata per write.
+
+Non usare credenziali cloud in issue pubbliche.
+
+## Privacy
+
+Non pubblicare:
+
+- BLE address reale;
+- IP LAN reale;
+- local key;
+- device ID;
+- token;
+- API secret;
+- screenshot con dati privati;
+- entity ID della tua installazione se contengono nomi personali.
+
+Usa placeholder come:
+
+```text
+AA:BB:CC:DD:EE:FF
+192.0.2.10
+example-device-id
+example-local-key
+```
+
+## Commenti e supporto
+
+Per domande generali o confronto usa Discussions:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions>
+
+Per bug riproducibili usa Issues:
+
+<https://github.com/zampix1/ha-inkbird-int14/issues>
+
+Includi sempre:
+
+- modello esatto;
+- firmware se visibile;
+- trasporto usato;
+- log filtrato senza segreti;
+- cosa ti aspettavi;
+- cosa hai visto.
