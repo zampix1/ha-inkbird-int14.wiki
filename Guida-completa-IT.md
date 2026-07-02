@@ -12,7 +12,7 @@ In pratica:
 
 - INT-14-BW: testato;
 - INT-14S/14P, INT-12 e INT-11I: sperimentali;
-- INT-11P: catalogato, ma non ancora portato come lettura live affidabile.
+- INT-11P, INT-11S, INT-31 e INT-33: catalogati, ma non ancora portati come lettura live affidabile.
 
 La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 

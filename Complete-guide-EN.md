@@ -12,7 +12,7 @@ In practice:
 
 - INT-14-BW: tested;
 - INT-14S/14P, INT-12 and INT-11I: experimental;
-- INT-11P: cataloged, but not yet ported as reliable live reads.
+- INT-11P, INT-11S, INT-31 and INT-33: cataloged, but not yet ported as reliable live reads.
 
 The [[Model profiles|Profili-modello]] page keeps the current list.
 

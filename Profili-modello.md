@@ -26,13 +26,17 @@ Il profilo dice a Home Assistant quante sonde aspettarsi, che nome modello mostr
 | `int12e_bw` | `INT-12E-BW` | 2 | sperimentale |
 | `int11i_b` | `INT-11I-B` | 1 | sperimentale |
 | `int11p_b` | `INT-11P-B` | 1 | catalogato, non ancora live |
+| `int11s_b` | `INT-11S-B` | 1 | catalogato, non ancora live |
+| `int31_bw` | `INT-31-BW` | 1 | catalogato, non ancora live |
+| `int33_bw` | `INT-33-BW` | 3 | catalogato, non ancora live |
 
-INT-22, INT-31, INT-33, INT-54, ING22 e GB22 compaiono nell'app recente, ma non sono ancora esposti nel config flow. Prima servono frame live o almeno una mappa piu solida di numero sonde, payload batteria/stato e differenze nei comandi.
+INT-11S-B, INT-31-BW e INT-33-BW sono selezionabili per raccogliere report puliti, ma non hanno ancora parser live, LAN, cloud history o write abilitate. INT-22, INT-54, ING22, GB22 e altre varianti INT-31/INT-33 compaiono nell'app recente, ma non sono ancora esposti nel config flow. Prima servono frame live o almeno una mappa piu solida di numero sonde, payload batteria/stato e differenze nei comandi.
 
 ## IT - Cosa cambia scegliendo un profilo
 
 - INT-12 crea entita per 2 sonde, non per 4.
 - INT-11 crea entita per 1 sonda.
+- INT-33 crea entita per 3 sonde, ma resta catalogato finche non abbiamo catture vere.
 - Le write vengono bloccate se provi a usare una sonda che quel profilo non ha.
 - LAN/cloud vengono abilitate solo se il profilo le dichiara sensate.
 - Le diagnostiche batteria valutano il plateau 100% in base al numero reale di sonde.
@@ -79,13 +83,17 @@ The profile tells Home Assistant how many probes to create, which model name to 
 | `int12e_bw` | `INT-12E-BW` | 2 | experimental |
 | `int11i_b` | `INT-11I-B` | 1 | experimental |
 | `int11p_b` | `INT-11P-B` | 1 | cataloged, no live reads yet |
+| `int11s_b` | `INT-11S-B` | 1 | cataloged, no live reads yet |
+| `int31_bw` | `INT-31-BW` | 1 | cataloged, no live reads yet |
+| `int33_bw` | `INT-33-BW` | 3 | cataloged, no live reads yet |
 
-INT-22, INT-31, INT-33, INT-54, ING22 and GB22 are visible in the newer app code, but they are not exposed in the setup flow yet. They need live frames or a stronger map of probe count, battery/state payloads and command differences first.
+INT-11S-B, INT-31-BW and INT-33-BW are selectable for clean validation reports, but they do not have live parsing, LAN, cloud history or writes enabled yet. INT-22, INT-54, ING22, GB22 and additional INT-31/INT-33 variants are visible in the newer app code, but they are not exposed in the setup flow yet. They need live frames or a stronger map of probe count, battery/state payloads and command differences first.
 
 ## EN - What a profile changes
 
 - INT-12 creates entities for 2 probes, not 4.
 - INT-11 creates entities for 1 probe.
+- INT-33 creates entities for 3 probes, but remains cataloged until real captures exist.
 - Writes are blocked if the selected profile does not have that probe.
 - LAN/cloud paths are enabled only when the profile declares them meaningful.
 - Battery diagnostics judge the 100% plateau using the profile's probe count.
