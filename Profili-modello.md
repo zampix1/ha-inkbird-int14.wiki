@@ -39,6 +39,18 @@ INT-22, INT-31, INT-33, INT-54, ING22 e GB22 compaiono nell'app recente, ma non 
 
 Quello che non cambia ancora e' il cuore del parser: molte mappe derivano dall'INT-14. Ecco perche i profili non testati sono marcati senza ambiguita.
 
+## IT - Come validare un modello
+
+Per test veloci o dubbi sul profilo usa il form Discussion:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/new?category=q-a>
+
+Per bug riproducibili usa il form Issue:
+
+<https://github.com/zampix1/ha-inkbird-int14/issues/new?template=model_validation_report.yml>
+
+La pagina [[Report validazione modello|Model-validation-report]] spiega cosa includere e cosa redigere prima di pubblicare.
+
 ## EN - Why profiles exist
 
 The project started with INT-14-BW because that was the device we could test against: hardware, Android app behavior, BLE/LAN traffic and live readings.
@@ -79,3 +91,15 @@ INT-22, INT-31, INT-33, INT-54, ING22 and GB22 are visible in the newer app code
 - Battery diagnostics judge the 100% plateau using the profile's probe count.
 
 The core parser is still mostly INT-14-derived. That is why untested profiles are clearly marked as experimental.
+
+## EN - How to validate a model
+
+For quick tests or profile doubts, use the Discussion form:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/new?category=q-a>
+
+For reproducible bugs, use the Issue form:
+
+<https://github.com/zampix1/ha-inkbird-int14/issues/new?template=model_validation_report.yml>
+
+The [[Model validation report|Model-validation-report]] page explains what to include and what to redact before posting.

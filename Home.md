@@ -8,6 +8,7 @@ The short version: INT-14-BW is the hardware this project has been tested with. 
 
 - [[Guida completa IT|Guida-completa-IT]]
 - [[Profili modello|Profili-modello]]
+- [[Report validazione modello|Model-validation-report]]
 - [[Matrice funzioni|Matrice-funzioni]]
 - [[Risoluzione problemi IT EN|Risoluzione-problemi-IT-EN]]
 
@@ -23,6 +24,7 @@ Per bug riproducibili usa Issues:
 
 - [[Complete guide EN|Complete-guide-EN]]
 - [[Model profiles|Profili-modello]]
+- [[Model validation report|Model-validation-report]]
 - [[Feature matrix|Matrice-funzioni]]
 - [[Troubleshooting IT EN|Risoluzione-problemi-IT-EN]]
 
