@@ -4,9 +4,10 @@
 
 | Funzione app Inkbird | Stato Home Assistant | Trasporto | Note |
 | --- | --- | --- | --- |
+| Scelta profilo modello | Supportata | Config flow | INT-14 testato; profili affini sperimentali |
 | Temperatura station | Supportata | BLE, LAN, cloud history parziale | Cloud solo storico |
-| Temperatura core sonda 1-4 | Supportata | BLE, LAN, cloud history parziale | Dipende da sonde connesse |
-| Temperatura ambiente sonda 1-4 | Supportata quando riportata | BLE, LAN | Alcuni firmware possono non aggiornarla sempre |
+| Temperatura core sonde | Supportata in base al profilo | BLE, LAN, cloud history parziale | INT-14: 4 sonde; INT-12: 2; INT-11: 1 |
+| Temperatura ambiente sonde | Supportata quando riportata | BLE, LAN | Alcuni firmware possono non aggiornarla sempre |
 | Batteria station | Supportata | BLE/LAN quando riportata | Valore station-reported |
 | Batteria sonde | Supportata con diagnostica qualita' | BLE/LAN quando riportata | Plateau 100% marcato come sospetto |
 | Stato charging sonde | Supportato quando riportato | BLE/LAN | Utile per interpretare batteria |
@@ -21,14 +22,16 @@
 | Cloud write | Non supportato | Nessuno | Non previsto nel candidate pubblico |
 | Cloud history DP109 | Sperimentale, read-only | Cloud | Disabilitato di default |
 | ESPHome BLE proxy | Documentato, non richiesto | BLE proxy HA | Non e' un repo separato |
+| INT-22/31/33/54 | Catalogati, non esposti | Nessuno | Servono catture/prove prima del config flow |
 
 ## English
 
 | Inkbird app feature | Home Assistant status | Transport | Notes |
 | --- | --- | --- | --- |
+| Model profile selection | Supported | Config flow | INT-14 tested; related profiles experimental |
 | Station temperature | Supported | BLE, LAN, partial cloud history | Cloud is history only |
-| Probe 1-4 core temperature | Supported | BLE, LAN, partial cloud history | Depends on connected probes |
-| Probe 1-4 ambient temperature | Supported when reported | BLE, LAN | Some firmware may not update it continuously |
+| Probe core temperature | Supported according to profile | BLE, LAN, partial cloud history | INT-14: 4 probes; INT-12: 2; INT-11: 1 |
+| Probe ambient temperature | Supported when reported | BLE, LAN | Some firmware may not update it continuously |
 | Station battery | Supported | BLE/LAN when reported | Station-reported value |
 | Probe batteries | Supported with quality diagnostics | BLE/LAN when reported | 100% plateau is flagged as suspicious |
 | Probe charging state | Supported when reported | BLE/LAN | Helps interpret battery readings |
@@ -43,3 +46,4 @@
 | Cloud write | Not supported | None | Not part of the public candidate |
 | Cloud history DP109 | Experimental, read-only | Cloud | Disabled by default |
 | ESPHome BLE proxy | Documented, not required | HA BLE proxy | Not published as a separate repo |
+| INT-22/31/33/54 | Cataloged, not exposed | None | Needs captures/testing before setup flow exposure |

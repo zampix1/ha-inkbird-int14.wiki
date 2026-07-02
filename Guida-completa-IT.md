@@ -2,9 +2,19 @@
 
 Questa pagina spiega come usare `ha-inkbird-int14` con Home Assistant e cosa aspettarsi realisticamente dall'integrazione.
 
-## Modello supportato
+## Modelli e profili
 
-Il target principale e' Inkbird INT-14 / INT-14-BW, cioe' la station con sonde wireless e supporto Wi-Fi/Bluetooth.
+Il target principale resta Inkbird INT-14 / INT-14-BW, cioe' la station con sonde wireless e supporto Wi-Fi/Bluetooth. Questo e' il modello provato davvero con letture live.
+
+Il componente pero' non e' piu scritto come se esistesse solo l'INT-14. Durante il setup scegli un profilo modello. Il profilo serve a dire a Home Assistant quante sonde creare, quali trasporti abilitare e quali comandi evitare.
+
+In pratica:
+
+- INT-14-BW: testato;
+- INT-14S/14P, INT-12 e INT-11I: sperimentali;
+- INT-11P: catalogato, ma non ancora portato come lettura live affidabile.
+
+La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 
 La parte piu' importante e' che il firmware puo' cambiare comportamento in base a:
 
@@ -15,11 +25,11 @@ La parte piu' importante e' che il firmware puo' cambiare comportamento in base 
 - carica della station e delle sonde;
 - sonde inserite, in carica o scollegate.
 
-Se hai un modello vicino ma non identico, apri una Discussion con modello esatto, versione firmware e sintomi.
+Se hai un modello vicino ma non identico, apri una Discussion con modello esatto, versione firmware e sintomi. Se il profilo e' sperimentale, anche un test "non funziona" e' utile: basta che i log siano redatti.
 
 ## Architettura
 
-L'integrazione e' `hybrid/local-first`.
+L'integrazione e' `hybrid/local-first`. Vuol dire che prova a stare in locale quando puo', senza fingere che tutto passi sempre dalla stessa strada.
 
 In modalita' normale prova a usare prima i canali locali:
 
@@ -109,8 +119,8 @@ Usa solo lo storico cloud sperimentale e read-only, se configurato.
 L'integrazione espone normalmente:
 
 - temperatura station/base;
-- temperatura core delle sonde 1-4;
-- temperatura ambiente delle sonde 1-4 quando disponibile;
+- temperatura core delle sonde previste dal profilo;
+- temperatura ambiente delle sonde previste dal profilo, quando disponibile;
 - stato connessione/charging/paired delle sonde;
 - batteria station;
 - batteria sonde quando la station la riporta;
@@ -123,7 +133,7 @@ L'integrazione espone normalmente:
 - unita' C/F;
 - backlight/display.
 
-Molte entita' grezze o fragili sono diagnostiche o disabilitate di default.
+Molte entita' grezze o fragili sono diagnostiche o disabilitate di default. La scelta e' voluta: meglio una dashboard pulita e qualche diagnostica attivabile quando serve, invece di cinquanta entita' sconosciute in prima pagina.
 
 ## Batteria sonde al 100%
 

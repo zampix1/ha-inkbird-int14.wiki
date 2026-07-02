@@ -2,9 +2,19 @@
 
 This page explains how to use `ha-inkbird-int14` with Home Assistant and what the integration can realistically provide.
 
-## Supported device
+## Models and profiles
 
-The main target is the Inkbird INT-14 / INT-14-BW station with wireless probes and Wi-Fi/Bluetooth support.
+The main target is still the Inkbird INT-14 / INT-14-BW station with wireless probes and Wi-Fi/Bluetooth support. That is the device tested with real live readings.
+
+The component is no longer hardwired as if INT-14 were the only member of the family. During setup you choose a model profile. The profile tells Home Assistant how many probes to create, which transports make sense and which commands should be blocked.
+
+In practice:
+
+- INT-14-BW: tested;
+- INT-14S/14P, INT-12 and INT-11I: experimental;
+- INT-11P: cataloged, but not yet ported as reliable live reads.
+
+The [[Model profiles|Profili-modello]] page keeps the current list.
 
 Behavior may vary depending on:
 
@@ -15,11 +25,11 @@ Behavior may vary depending on:
 - station and probe battery state;
 - probes inserted, charging or disconnected.
 
-If you have a similar but not identical model, open a Discussion with the exact model, firmware version and symptoms.
+If you have a similar but not identical model, open a Discussion with the exact model, firmware version and symptoms. For experimental profiles, even a clean "this does not work yet" report is useful if the logs are redacted.
 
 ## Architecture
 
-The integration is hybrid and local-first.
+The integration is hybrid and local-first. In plain terms: it tries to stay local when it can, without pretending that every device state comes from the same path.
 
 It uses local paths whenever possible:
 
@@ -109,8 +119,8 @@ Uses only the optional experimental read-only cloud history.
 The integration usually exposes:
 
 - station/base temperature;
-- probe 1-4 core temperature;
-- probe 1-4 ambient temperature when available;
+- core temperature for the probes declared by the selected profile;
+- ambient temperature for the probes declared by the selected profile, when available;
 - probe connection/charging/paired state;
 - station battery;
 - probe batteries when reported by the station;
@@ -123,7 +133,7 @@ The integration usually exposes:
 - C/F unit;
 - display/backlight.
 
-Many raw or fragile entities are diagnostic or disabled by default.
+Many raw or fragile entities are diagnostic or disabled by default. That is intentional: the default dashboard should stay readable, while the noisy details are still there when you need to debug.
 
 ## Probe battery stuck at 100%
 

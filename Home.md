@@ -1,10 +1,13 @@
-# Inkbird INT-14 Home Assistant integration
+# Inkbird INT Home Assistant integration
 
-Wiki for `ha-inkbird-int14`, a Home Assistant custom integration for Inkbird INT-14 class thermometers.
+Wiki for `ha-inkbird-int14`, a Home Assistant custom integration for modern Inkbird INT food thermometers.
+
+The short version: INT-14-BW is the hardware this project has been tested with. Related INT-14, INT-12 and INT-11 models are now handled through profiles, but those profiles still need real-world feedback before they can be called fully supported.
 
 ## Italiano
 
 - [[Guida completa IT|Guida-completa-IT]]
+- [[Profili modello|Profili-modello]]
 - [[Matrice funzioni|Matrice-funzioni]]
 - [[Risoluzione problemi IT EN|Risoluzione-problemi-IT-EN]]
 
@@ -19,6 +22,7 @@ Per bug riproducibili usa Issues:
 ## English
 
 - [[Complete guide EN|Complete-guide-EN]]
+- [[Model profiles|Profili-modello]]
 - [[Feature matrix|Matrice-funzioni]]
 - [[Troubleshooting IT EN|Risoluzione-problemi-IT-EN]]
 
@@ -39,5 +43,7 @@ This integration is local-first and hybrid:
 - optional experimental read-only cloud history;
 - no cloud live control;
 - no cloud writes.
+
+It is not trying to hide the rough edges. Battery values, BLE availability and some writes depend on what the station firmware actually reports. When the device gives suspicious data, the integration tries to show that clearly instead of pretending the value is perfect.
 
 This project is not affiliated with Inkbird.
