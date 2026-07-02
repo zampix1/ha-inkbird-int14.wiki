@@ -92,7 +92,66 @@ To use the station over local Wi-Fi, provide:
 - protocol version, usually `3.5`;
 - poll interval.
 
-These values are private and must not be posted in public issues or screenshots.
+In plain terms:
+
+| Field | What to enter |
+| --- | --- |
+| Host or IP | The station address on your LAN. A router DHCP reservation is recommended. |
+| Device ID | The Tuya identifier for your station. It is not the model name. |
+| Local key | The Tuya local key for this specific device. It is not your Wi-Fi password and not your Inkbird password. |
+| Protocol version | Usually `3.5` for the tested INT-14-BW station. |
+| Poll interval | How often Home Assistant polls the station. Start with `10` seconds. |
+
+The integration does not retrieve the local key automatically. Get it from your own device/account with an external Tuya/local-key workflow, then paste it into the Home Assistant setup or options. If you already use LocalTuya, TinyTuya or another Tuya LAN tool for the same station, these are the same kind of values. Follow those tools' current documentation for key extraction. If you reset or re-pair the station, the local key may change.
+
+### How do I get the device ID and local key?
+
+This integration does not ask for Tuya cloud credentials. It only needs the final local values for your own station.
+
+Practical routes:
+
+1. If the station is already configured in LocalTuya, Tuya Local or another Tuya LAN tool, reuse the same values: IP/host, device ID, local key and protocol version.
+2. TinyTuya can scan the LAN and run its wizard:
+
+```bash
+python -m pip install tinytuya
+python -m tinytuya scan
+python -m tinytuya wizard
+```
+
+After the wizard, look for the station in `devices.json`. Useful fields usually look like:
+
+```json
+{
+  "name": "example name",
+  "id": "example-device-id",
+  "key": "example-local-key",
+  "ip": "192.0.2.10",
+  "version": "3.5"
+}
+```
+
+3. The Tuya IoT developer portal can show the same values after linking the app account that owns the device. The usual path is cloud project, device list, API Explorer and a device details query.
+
+`devices.json`, device IDs, local keys, API keys and API secrets are private. Do not upload them to GitHub and do not paste them into issues.
+
+Useful references:
+
+- TinyTuya: <https://github.com/jasonacox/tinytuya>
+- Tuya Local device details guide: <https://github.com/make-all/tuya-local/blob/main/DEVICE_DETAILS.md>
+- LocalTuya: <https://github.com/rospogrigio/localtuya>
+
+Recommended sequence:
+
+1. set up the station in the Inkbird app and verify that Wi-Fi works;
+2. reserve a fixed IP for the station in your router if possible;
+3. get the station device ID and local key;
+4. in Home Assistant open Settings -> Devices & services -> Inkbird INT;
+5. enter host/IP, device ID, local key, version `3.5` and poll interval `10`;
+6. enable the LAN test before saving if you want an immediate check;
+7. leave transport mode on `Auto` for normal use.
+
+These values are private and must not be posted in public issues or screenshots. Replace them with placeholders when asking for help.
 
 LAN is useful for stable polling when the station is connected to Wi-Fi. In `Auto`, the integration prefers LAN when the LAN configuration is complete.
 
