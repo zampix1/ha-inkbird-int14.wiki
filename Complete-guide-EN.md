@@ -6,13 +6,13 @@ This page explains how to use `ha-inkbird-int14` with Home Assistant and what th
 
 The main target is still the Inkbird INT-14 / INT-14-BW station with wireless probes and Wi-Fi/Bluetooth support. That is the device tested with real live readings.
 
-The component is no longer hardwired as if INT-14 were the only member of the family. During setup you choose a model profile. The profile tells Home Assistant how many probes to create, which transports make sense and which commands should be blocked.
+The component is no longer hardwired as if INT-14 were the only member of the family. During setup you choose a model profile. The profile tells Home Assistant how many physical probes and expected temperature channels exist, which transports make sense and which commands should be blocked.
 
 In practice:
 
 - INT-14-BW: tested;
-- INT-14S/14P, INT-12 and INT-11I: experimental;
-- INT-11P, INT-11S, INT-31 and INT-33: cataloged, but not yet ported as reliable live reads.
+- INT-14P, INT-12, INT-12I and INT-11I: experimental;
+- INT-14S, INT-12E, INT-11P, INT-11S, INT-31 and INT-33: cataloged, with expected probe/channel layout but not yet reliable live reads.
 
 The [[Model profiles|Profili-modello]] page keeps the current list.
 

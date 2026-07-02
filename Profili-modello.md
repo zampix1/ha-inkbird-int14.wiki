@@ -2,46 +2,52 @@
 
 ## IT - Perche esistono i profili
 
-Siamo partiti dall'INT-14-BW perche avevamo hardware, app, traffico BLE/LAN e letture live da confrontare. Poi dal reverse dell'app Inkbird e' emerso che diversi modelli recenti condividono una base simile: servizi BLE `ff00`, comandi parenti, concetto station/probe, preset, timer, target e stato batteria.
+Siamo partiti dall'INT-14-BW perche avevamo hardware, traffico BLE/LAN e letture live da confrontare. I modelli INT moderni pero' non sono tutti "una sonda uguale una temperatura": alcune probe hanno piu sensori food e un sensore ambiente.
 
-Non sarebbe serio pubblicarli tutti come "supportati" solo perche somigliano. Per questo il componente ora usa i profili:
+Per questo il componente ora separa due concetti:
 
-- `INT-14-BW` resta il profilo testato;
-- i modelli vicini entrano come sperimentali;
-- i modelli visti nell'app ma non ancora portati restano catalogati.
+- sonde fisiche: le probe reali che infili nel cibo o nella station;
+- canali temperatura: le letture separate che una probe puo' mostrare nell'app.
 
-Il profilo dice a Home Assistant quante sonde aspettarsi, che nome modello mostrare, quali trasporti abilitare e quali comandi bloccare per evitare scritture su canali inesistenti.
+INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali quando riusiamo davvero il parser, oppure come catalogati quando conosciamo layout e nome ma non abbiamo ancora letture live validate.
 
 ## IT - Stato attuale
 
-| Profilo | Modello app | Sonde | Stato |
-| --- | --- | ---: | --- |
-| `int14_bw` | `INT-14-BW` | 4 | testato |
-| `int14_bw_wh` | `INT-14-BW_WH` | 4 | sperimentale |
-| `ing14` | `ING14` | 4 | sperimentale |
-| `int14s_bw` | `INT-14S-BW` | 4 | sperimentale |
-| `int14p_bw` | `INT-14P-BW` | 4 | sperimentale |
-| `int12_bw` | `INT-12-BW` | 2 | sperimentale |
-| `int12i_bw` | `INT-12I-BW` | 2 | sperimentale |
-| `int12e_bw` | `INT-12E-BW` | 2 | sperimentale |
-| `int11i_b` | `INT-11I-B` | 1 | sperimentale |
-| `int11p_b` | `INT-11P-B` | 1 | catalogato, non ancora live |
-| `int11s_b` | `INT-11S-B` | 1 | catalogato, non ancora live |
-| `int31_bw` | `INT-31-BW` | 1 | catalogato, non ancora live |
-| `int33_bw` | `INT-33-BW` | 3 | catalogato, non ancora live |
+| Profilo | Modello app | Sonde fisiche | Canali temperatura attesi | Canali live mappati | Stato |
+| --- | --- | ---: | ---: | ---: | --- |
+| `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | testato |
+| `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | sperimentale |
+| `ing14` | `ING14` | 4 | 8 | 8 | sperimentale |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 0 | catalogato, non ancora live |
+| `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | sperimentale |
+| `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | sperimentale |
+| `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | sperimentale |
+| `int12e_bw` | `INT-12E-BW` | 2 | 10 | 0 | catalogato, non ancora live |
+| `int11i_b` | `INT-11I-B` | 1 | 2 | 2 | sperimentale |
+| `int11p_b` | `INT-11P-B` | 1 | 2 | 0 | catalogato, non ancora live |
+| `int11s_b` | `INT-11S-B` | 1 | 5 | 0 | catalogato, non ancora live |
+| `int31_bw` | `INT-31-BW` | 1 | 5 | 0 | catalogato, non ancora live |
+| `int33_bw` | `INT-33-BW` | 3 | 13 | 0 | catalogato, non ancora live |
 
-INT-11S-B, INT-31-BW e INT-33-BW sono selezionabili per raccogliere report puliti, ma non hanno ancora parser live, LAN, cloud history o write abilitate. INT-22, INT-54, ING22, GB22 e altre varianti INT-31/INT-33 compaiono nell'app recente, ma non sono ancora esposti nel config flow. Prima servono frame live o almeno una mappa piu solida di numero sonde, payload batteria/stato e differenze nei comandi.
+## IT - Layout attesi
+
+- INT-14-BW: 4 probe, food/internal + ambiente per probe.
+- INT-14S-BW: 4 probe, 4 canali food + ambiente per probe.
+- INT-12E-BW: 2 probe, 4 canali food + ambiente per probe.
+- INT-31-BW: 1 probe, 4 canali food + ambiente.
+- INT-33-BW: 2 probe lunghe con 4 food + ambiente, terza probe mini con 3 canali food.
+- INT-11S-B: 1 probe, 4 canali food + ambiente.
+
+Questi layout arrivano dalle definizioni modello dell'app vendor. Sono sufficienti per modellare la forma attesa, non per dichiarare supporto live. Per leggere davvero quei canali servono frame BLE, DP Tuya LAN o storico cloud validati su hardware reale.
 
 ## IT - Cosa cambia scegliendo un profilo
 
-- INT-12 crea entita per 2 sonde, non per 4.
-- INT-11 crea entita per 1 sonda.
-- INT-33 crea entita per 3 sonde, ma resta catalogato finche non abbiamo catture vere.
-- Le write vengono bloccate se provi a usare una sonda che quel profilo non ha.
+- Home Assistant sa quante sonde fisiche aspettarsi.
+- I diagnostici mostrano quanti canali temperatura sono attesi e quanti sono mappati live.
+- I profili catalogati non creano sensori temperatura finti sempre sconosciuti.
+- Le write vengono bloccate quando il profilo non e' supportato per quel trasporto.
 - LAN/cloud vengono abilitate solo se il profilo le dichiara sensate.
-- Le diagnostiche batteria valutano il plateau 100% in base al numero reale di sonde.
-
-Quello che non cambia ancora e' il cuore del parser: molte mappe derivano dall'INT-14. Ecco perche i profili non testati sono marcati senza ambiguita.
+- Le diagnostiche batteria valutano il plateau 100% in base al numero reale di sonde fisiche.
 
 ## IT - Come validare un modello
 
@@ -57,48 +63,54 @@ La pagina [[Report validazione modello|Model-validation-report]] spiega cosa inc
 
 ## EN - Why profiles exist
 
-The project started with INT-14-BW because that was the device we could test against: hardware, Android app behavior, BLE/LAN traffic and live readings.
+The project started with INT-14-BW because that was the hardware we could test against: BLE/LAN traffic and live readings.
 
-While reversing the Inkbird app, several newer models turned out to share a similar base: `ff00` BLE services, related commands, station/probe concepts, presets, timers, targets and battery/state reporting.
+Modern INT models are not always "one probe equals one temperature". Some probes expose several food sensors plus an ambient sensor.
 
-It would be misleading to call all of them supported just because they look related. Profiles are the middle ground:
+The integration therefore separates:
 
-- `INT-14-BW` is tested;
-- close relatives are experimental;
-- models seen in the app but not yet ported are cataloged only.
+- physical probes: the real probe bodies/sticks;
+- temperature channels: the separate readings shown for a probe.
 
-The profile tells Home Assistant how many probes to create, which model name to show, which transports make sense and which writes should be blocked.
+INT-14-BW remains the tested profile. Related models are experimental when the parser is actually reused, or cataloged when the model name and expected layout are known but live readings are not validated yet.
 
 ## EN - Current status
 
-| Profile | App model | Probes | Status |
-| --- | --- | ---: | --- |
-| `int14_bw` | `INT-14-BW` | 4 | tested |
-| `int14_bw_wh` | `INT-14-BW_WH` | 4 | experimental |
-| `ing14` | `ING14` | 4 | experimental |
-| `int14s_bw` | `INT-14S-BW` | 4 | experimental |
-| `int14p_bw` | `INT-14P-BW` | 4 | experimental |
-| `int12_bw` | `INT-12-BW` | 2 | experimental |
-| `int12i_bw` | `INT-12I-BW` | 2 | experimental |
-| `int12e_bw` | `INT-12E-BW` | 2 | experimental |
-| `int11i_b` | `INT-11I-B` | 1 | experimental |
-| `int11p_b` | `INT-11P-B` | 1 | cataloged, no live reads yet |
-| `int11s_b` | `INT-11S-B` | 1 | cataloged, no live reads yet |
-| `int31_bw` | `INT-31-BW` | 1 | cataloged, no live reads yet |
-| `int33_bw` | `INT-33-BW` | 3 | cataloged, no live reads yet |
+| Profile | App model | Physical probes | Expected temp channels | Live mapped channels | Status |
+| --- | --- | ---: | ---: | ---: | --- |
+| `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | tested |
+| `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | experimental |
+| `ing14` | `ING14` | 4 | 8 | 8 | experimental |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 0 | cataloged, no live reads yet |
+| `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | experimental |
+| `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | experimental |
+| `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | experimental |
+| `int12e_bw` | `INT-12E-BW` | 2 | 10 | 0 | cataloged, no live reads yet |
+| `int11i_b` | `INT-11I-B` | 1 | 2 | 2 | experimental |
+| `int11p_b` | `INT-11P-B` | 1 | 2 | 0 | cataloged, no live reads yet |
+| `int11s_b` | `INT-11S-B` | 1 | 5 | 0 | cataloged, no live reads yet |
+| `int31_bw` | `INT-31-BW` | 1 | 5 | 0 | cataloged, no live reads yet |
+| `int33_bw` | `INT-33-BW` | 3 | 13 | 0 | cataloged, no live reads yet |
 
-INT-11S-B, INT-31-BW and INT-33-BW are selectable for clean validation reports, but they do not have live parsing, LAN, cloud history or writes enabled yet. INT-22, INT-54, ING22, GB22 and additional INT-31/INT-33 variants are visible in the newer app code, but they are not exposed in the setup flow yet. They need live frames or a stronger map of probe count, battery/state payloads and command differences first.
+## EN - Expected layouts
+
+- INT-14-BW: 4 probes, food/internal + ambient per probe.
+- INT-14S-BW: 4 probes, 4 food channels + ambient per probe.
+- INT-12E-BW: 2 probes, 4 food channels + ambient per probe.
+- INT-31-BW: 1 probe, 4 food channels + ambient.
+- INT-33-BW: 2 long probes with 4 food + ambient, third mini probe with 3 food channels.
+- INT-11S-B: 1 probe, 4 food channels + ambient.
+
+These layouts come from vendor app model definitions. They are enough to model the expected shape, not enough to claim live support. Real support needs validated BLE frames, Tuya LAN DPs or cloud history mapping from hardware.
 
 ## EN - What a profile changes
 
-- INT-12 creates entities for 2 probes, not 4.
-- INT-11 creates entities for 1 probe.
-- INT-33 creates entities for 3 probes, but remains cataloged until real captures exist.
-- Writes are blocked if the selected profile does not have that probe.
+- Home Assistant knows how many physical probes to expect.
+- Diagnostics show expected temperature channels and mapped live channels.
+- Cataloged profiles do not create fake temperature sensors that stay unknown forever.
+- Writes are blocked when the selected profile is not supported for that transport.
 - LAN/cloud paths are enabled only when the profile declares them meaningful.
-- Battery diagnostics judge the 100% plateau using the profile's probe count.
-
-The core parser is still mostly INT-14-derived. That is why untested profiles are clearly marked as experimental.
+- Battery diagnostics judge the 100% plateau using the physical probe count.
 
 ## EN - How to validate a model
 

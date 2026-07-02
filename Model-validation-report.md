@@ -20,6 +20,10 @@ Apri invece una Issue quando hai un comportamento riproducibile: una lettura sba
 - profilo selezionato nel config flow;
 - versione Home Assistant e versione integrazione;
 - trasporto provato: Auto, BLE only, ESPHome Bluetooth Proxy, Tuya LAN, cloud history;
+- quante sonde fisiche mostra l'app;
+- quante temperature/canali mostra l'app;
+- screenshot redatti della schermata sonda, se aiutano;
+- quale canale cambia quando scaldi punta, parte centrale e ambiente della probe;
 - quali temperature compaiono e quali restano sconosciute;
 - stato batteria/ricarica/sonde, soprattutto se resta sempre al 100%;
 - write provate: unita, backlight, target, timer, calibrazione;
@@ -67,6 +71,10 @@ Open an Issue when the behavior is reproducible: wrong reading, repeatable write
 - selected profile in the config flow;
 - Home Assistant version and integration version;
 - transport tested: Auto, BLE only, ESPHome Bluetooth Proxy, Tuya LAN, cloud history;
+- how many physical probes the app shows;
+- how many temperatures/channels the app shows;
+- redacted screenshots of the probe screen, if useful;
+- which channel changes when you heat the tip, middle/body and ambient section of the probe;
 - which temperatures populate and which stay unknown;
 - battery/charging/probe state, especially repeated 100% values;
 - writes tested: unit, backlight, target, timer, calibration;

@@ -6,13 +6,13 @@ Questa pagina spiega come usare `ha-inkbird-int14` con Home Assistant e cosa asp
 
 Il target principale resta Inkbird INT-14 / INT-14-BW, cioe' la station con sonde wireless e supporto Wi-Fi/Bluetooth. Questo e' il modello provato davvero con letture live.
 
-Il componente pero' non e' piu scritto come se esistesse solo l'INT-14. Durante il setup scegli un profilo modello. Il profilo serve a dire a Home Assistant quante sonde creare, quali trasporti abilitare e quali comandi evitare.
+Il componente pero' non e' piu scritto come se esistesse solo l'INT-14. Durante il setup scegli un profilo modello. Il profilo serve a dire a Home Assistant quante sonde fisiche e quanti canali temperatura sono attesi, quali trasporti abilitare e quali comandi evitare.
 
 In pratica:
 
 - INT-14-BW: testato;
-- INT-14S/14P, INT-12 e INT-11I: sperimentali;
-- INT-11P, INT-11S, INT-31 e INT-33: catalogati, ma non ancora portati come lettura live affidabile.
+- INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
+- INT-14S, INT-12E, INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma non ancora portati come lettura live affidabile.
 
 La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 

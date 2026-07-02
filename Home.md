@@ -4,6 +4,8 @@ Wiki for `ha-inkbird-int14`, a Home Assistant custom integration for modern Inkb
 
 The short version: INT-14-BW is the hardware this project has been tested with. Related INT-14, INT-12, INT-31, INT-33 and INT-11 models are now handled through profiles, but those profiles still need real-world feedback before they can be called fully supported.
 
+Modern INT probes can expose multiple temperature channels per physical probe. The wiki and diagnostics now separate physical probes from expected temperature channels, so cataloged profiles can describe their shape without pretending live parsing is already complete.
+
 ## Italiano
 
 - [[Guida completa IT|Guida-completa-IT]]

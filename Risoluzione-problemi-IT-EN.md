@@ -18,7 +18,7 @@ Prova:
 3. controlla `BLE Auth OK`;
 4. torna ad `Auto` se usi LAN per lo stato stabile.
 
-Se stai provando un profilo sperimentale, controlla anche le entita diagnostiche `Configured Model`, `Model Support Status` e `Probe Count`. Se sono sbagliate, il problema parte dal setup, non dal Bluetooth.
+Se stai provando un profilo sperimentale o catalogato, controlla anche le entita diagnostiche `Configured Model`, `Model Support Status`, `Physical Probe Count`, `Expected Temperature Channel Count` e `Mapped Live Temperature Channel Count`. Se sono sbagliate, il problema parte dal setup, non dal Bluetooth.
 
 ## EN - BLE does not connect
 
@@ -38,7 +38,7 @@ Try:
 3. check `BLE Auth OK`;
 4. switch back to `Auto` if LAN is your stable transport.
 
-If you are testing an experimental profile, also check the `Configured Model`, `Model Support Status` and `Probe Count` diagnostic entities. If those are wrong, the problem starts in setup rather than Bluetooth.
+If you are testing an experimental or cataloged profile, also check the `Configured Model`, `Model Support Status`, `Physical Probe Count`, `Expected Temperature Channel Count` and `Mapped Live Temperature Channel Count` diagnostic entities. If those are wrong, the problem starts in setup rather than Bluetooth.
 
 ## IT - LAN non funziona
 
