@@ -16,6 +16,10 @@ Per domande, feedback e commenti usa la sezione Discussions del repository:
 
 <https://github.com/zampix1/ha-inkbird-int14/discussions>
 
+Thread principale per validare modelli INT affini:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/1>
+
 Per bug riproducibili usa Issues:
 
 <https://github.com/zampix1/ha-inkbird-int14/issues>
@@ -31,6 +35,10 @@ Per bug riproducibili usa Issues:
 Use repository Discussions for questions, feedback and comments:
 
 <https://github.com/zampix1/ha-inkbird-int14/discussions>
+
+Main thread for validating related INT models:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/1>
 
 Use Issues for reproducible bugs:
 

@@ -6,6 +6,10 @@ Se stai provando un modello vicino all'INT-14 ma non ancora validato, parti da u
 
 <https://github.com/zampix1/ha-inkbird-int14/discussions/new?category=q-a>
 
+Il thread principale di coordinamento e' questo:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/1>
+
 Apri invece una Issue quando hai un comportamento riproducibile: una lettura sbagliata, una write che fallisce sempre, un profilo con numero sonde errato, o un log che punta a un bug del componente.
 
 <https://github.com/zampix1/ha-inkbird-int14/issues/new?template=model_validation_report.yml>
@@ -48,6 +52,10 @@ example-local-key
 If you are testing a model close to INT-14 but not validated yet, start with a Discussion:
 
 <https://github.com/zampix1/ha-inkbird-int14/discussions/new?category=q-a>
+
+The main coordination thread is here:
+
+<https://github.com/zampix1/ha-inkbird-int14/discussions/1>
 
 Open an Issue when the behavior is reproducible: wrong reading, repeatable write failure, wrong probe count, or a log that points to an integration bug.
 
