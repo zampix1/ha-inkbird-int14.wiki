@@ -23,7 +23,7 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | sperimentale |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | sperimentale |
 | `int12e_bw` | `INT-12E-BW` | 2 | 10 | 0 | catalogato, non ancora live |
-| `int11i_b` | `INT-11I-B` | 1 | 2 | 2 | sperimentale |
+| `int11i_b` | `INT-11I-B` | 1 | 1 | 1 | sperimentale, BLE GATT-poll read-only |
 | `int11p_b` | `INT-11P-B` | 1 | 2 | 0 | catalogato, non ancora live |
 | `int11s_b` | `INT-11S-B` | 1 | 5 | 0 | catalogato, non ancora live |
 | `int31_bw` | `INT-31-BW` | 1 | 5 | 0 | catalogato, non ancora live |
@@ -37,6 +37,8 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 - INT-31-BW: 1 probe, 4 canali food + ambiente.
 - INT-33-BW: 2 probe lunghe con 4 food + ambiente, terza probe mini con 3 canali food.
 - INT-11S-B: 1 probe, 4 canali food + ambiente.
+
+INT-11I-B non riusa il payload INT-14 da 18 byte. Dal report community di Dmitry/dskudrin viene letto come GATT-poll: `ff01` contiene una temperatura sonda in Fahrenheit centesimi little-endian, `2a19` contiene batteria base/booster e batteria sonda. Le write restano disabilitate.
 
 Questi layout arrivano dalle definizioni modello dell'app vendor. Sono sufficienti per modellare la forma attesa, non per dichiarare supporto live. Per leggere davvero quei canali servono frame BLE, DP Tuya LAN o storico cloud validati su hardware reale.
 
@@ -86,7 +88,7 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | experimental |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | experimental |
 | `int12e_bw` | `INT-12E-BW` | 2 | 10 | 0 | cataloged, no live reads yet |
-| `int11i_b` | `INT-11I-B` | 1 | 2 | 2 | experimental |
+| `int11i_b` | `INT-11I-B` | 1 | 1 | 1 | experimental, BLE GATT-poll read-only |
 | `int11p_b` | `INT-11P-B` | 1 | 2 | 0 | cataloged, no live reads yet |
 | `int11s_b` | `INT-11S-B` | 1 | 5 | 0 | cataloged, no live reads yet |
 | `int31_bw` | `INT-31-BW` | 1 | 5 | 0 | cataloged, no live reads yet |
@@ -100,6 +102,8 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 - INT-31-BW: 1 probe, 4 food channels + ambient.
 - INT-33-BW: 2 long probes with 4 food + ambient, third mini probe with 3 food channels.
 - INT-11S-B: 1 probe, 4 food channels + ambient.
+
+INT-11I-B does not reuse the INT-14 18-byte payload. Based on Dmitry/dskudrin's community report it is handled as a GATT-poll device: `ff01` contains one probe temperature in little-endian Fahrenheit hundredths, and `2a19` contains base/booster battery and probe battery. Writes remain disabled.
 
 These layouts come from vendor app model definitions. They are enough to model the expected shape, not enough to claim live support. Real support needs validated BLE frames, Tuya LAN DPs or cloud history mapping from hardware.
 

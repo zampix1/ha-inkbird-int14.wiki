@@ -14,6 +14,8 @@ In pratica:
 - INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
 - INT-14S, INT-12E, INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma non ancora portati come lettura live affidabile.
 
+Nota INT-11I-B: un report community di Dmitry/dskudrin ha validato la lettura BLE come dispositivo GATT-poll. `ff01` espone una temperatura sonda in Fahrenheit centesimi little-endian; `2a19` espone due byte batteria, prima base/booster e poi sonda. Per ora resta read-only: niente write finche' non vengono validati su hardware.
+
 La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 
 La parte piu' importante e' che il firmware puo' cambiare comportamento in base a:
