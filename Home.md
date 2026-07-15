@@ -2,7 +2,7 @@
 
 Wiki for `ha-inkbird-int14`, a Home Assistant custom integration for modern Inkbird INT food thermometers.
 
-The short version: INT-14-BW is the fully tested baseline. INT-14S-BW now has experimental read-only BLE temperatures validated by a community hardware capture. Related INT-12, INT-31, INT-33 and INT-11 profiles still need real-world feedback before they can be called fully supported.
+The short version: INT-14-BW is the fully tested baseline. INT-14S-BW has community-validated read-only BLE temperatures thanks to real hardware testing. Related INT-12, INT-31, INT-33 and INT-11 profiles still need real-world feedback before they can be called fully supported.
 
 Modern INT probes can expose multiple temperature channels per physical probe. The wiki and diagnostics now separate physical probes from expected temperature channels, so cataloged profiles can describe their shape without pretending live parsing is already complete.
 

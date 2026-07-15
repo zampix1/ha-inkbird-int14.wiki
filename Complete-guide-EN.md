@@ -12,7 +12,7 @@ In practice:
 
 - INT-14-BW: tested;
 - INT-14P, INT-12, INT-12I and INT-11I: experimental;
-- INT-14S-BW: experimental read-only BLE with 20 live temperatures (4 food + ambient for each of 4 probes);
+- INT-14S-BW: community-validated read-only BLE with 20 live temperatures (4 food + ambient for each of 4 probes);
 - INT-12E, INT-11P, INT-11S, INT-31 and INT-33: cataloged, with expected probe/channel layout but not yet reliable live reads.
 
 INT-11I-B note: a community report from Dmitry/dskudrin validated BLE as a GATT-poll device. `ff01` exposes one probe temperature in little-endian Fahrenheit hundredths; `2a19` exposes two battery bytes, base/booster first and probe second. It remains read-only for now: writes are disabled until validated on hardware.
