@@ -40,6 +40,18 @@ Try:
 
 If you are testing an experimental or cataloged profile, also check the `Configured Model`, `Model Support Status`, `Physical Probe Count`, `Expected Temperature Channel Count` and `Mapped Live Temperature Channel Count` diagnostic entities. If those are wrong, the problem starts in setup rather than Bluetooth.
 
+## IT - INT-12E si scollega ogni 30 secondi
+
+E' un comportamento osservato della station. Nei test reali chiude la connessione dopo circa 30 secondi con motivo `0x13` (`remote user terminated connection`). L'integrazione deve riconnettersi da sola; un breve intervallo con entita non disponibili tra una sessione e l'altra e' normale.
+
+Se non recupera, controlla distanza, RSSI, disponibilita del proxy e log delle riconnessioni. Se recupera ma le temperature cambiano circa ogni 3 secondi anche con intervallo impostato a 10, va bene: sono notifiche spontanee. I 10 secondi regolano soltanto la lettura GATT di recupero.
+
+## EN - INT-12E disconnects every 30 seconds
+
+This is observed station behavior. Real-device tests show it closing the connection after about 30 seconds with reason `0x13` (`remote user terminated connection`). The integration should reconnect by itself; a short unavailable gap between sessions is expected.
+
+If it does not recover, check distance, RSSI, proxy availability and reconnect logs. If it recovers but temperatures change roughly every 3 seconds with a 10-second interval, that is also expected: those are unsolicited notifications. The 10-second setting controls only the fallback GATT read.
+
 ## IT - LAN non funziona
 
 Controlla:

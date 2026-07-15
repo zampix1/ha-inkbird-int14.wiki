@@ -13,11 +13,14 @@ In practice:
 - INT-14-BW: tested;
 - INT-14P, INT-12, INT-12I and INT-11I: experimental;
 - INT-14S-BW: community-validated read-only BLE with 20 live temperatures (4 food + ambient for each of 4 probes);
-- INT-12E, INT-11P, INT-11S, INT-31 and INT-33: cataloged, with expected probe/channel layout but not yet reliable live reads.
+- INT-12E-BW: community-validated read-only BLE with 10 live temperatures (4 food + ambient for each of 2 probes), available in the `v0.2.6` prerelease line;
+- INT-11P, INT-11S, INT-31 and INT-33: cataloged, with expected probe/channel layout but no validated live reads yet.
 
 INT-11I-B note: a community report from Dmitry/dskudrin validated BLE as a GATT-poll device. `ff01` exposes one probe temperature in little-endian Fahrenheit hundredths; `2a19` exposes two battery bytes, base/booster first and probe second. It remains read-only for now: writes are disabled until validated on hardware.
 
-INT-14S-BW note: its BLE parser comes from an authenticated diagnostic capture shared by a real device owner. Readings are enabled in beta, but controls are not: no targets, timers, calibration, unit or display writes. Tuya LAN and cloud also remain disabled for this profile.
+INT-14S-BW note: its BLE parser comes from authenticated diagnostics and controlled tests shared by a real device owner. Its 20 read-only temperatures are available in the stable integration. Normal controls, Tuya LAN and cloud remain disabled for this profile. The `v0.2.6` prerelease has two disabled-by-default C/F diagnostic buttons for a small, reversible write test; they are not general write support.
+
+INT-12E-BW note: notifications normally update its temperatures roughly every three seconds. The configurable 5-300 second interval controls only fallback direct reads; it does not slow down valid notifications. The station has been observed closing each BLE session after about 30 seconds with reason `0x13`, and the integration reconnects automatically. Food 4 is confirmed as the tip channel on both probes, while the physical order of Food 1-3 still needs mapping. LAN, cloud, writes and protocol-state entities remain disabled.
 
 The [[Model profiles|Profili-modello]] page keeps the current list.
 
@@ -71,9 +74,11 @@ Home Assistant must be able to reach the station over Bluetooth:
 
 If the Home Assistant server is far away from the cooking area, an ESPHome Bluetooth proxy near the thermometer is often more useful than a USB dongle in the server rack.
 
+Profiles with a connected GATT loop also show `BLE fallback direct-read interval` in setup, reconfigure and options. Leave it at 10 seconds unless troubleshooting. This is a backup read interval, not a cap on notification-driven entity updates.
+
 ## BLE authentication
 
-BLE sessions perform a local challenge/response before snapshots and command readback.
+INT-14-family BLE sessions perform a local challenge/response before snapshots and command readback. INT-11I-B and INT-12E-BW use their own direct GATT read paths instead, so not every profile exposes the same authentication diagnostics.
 
 This does not use user credentials. It only moves the local BLE session into the state expected by the station.
 
@@ -168,7 +173,7 @@ Uses the most practical transport. If LAN is configured, it tends to use LAN ins
 
 `BLE only`
 
-Forces BLE snapshots and supported local commands. Useful for testing or Bluetooth-only operation.
+Forces the BLE path. Depending on the profile this can mean one-shot snapshots and supported local commands, or a read-only connected GATT loop. For INT-12E-BW, notifications are applied immediately and the configured direct-read interval is only a fallback.
 
 `Wi-Fi LAN only`
 
@@ -180,7 +185,7 @@ Uses only the optional experimental read-only cloud history.
 
 ## Main entities
 
-The integration usually exposes:
+The integration exposes only the entities that are valid for the selected profile. Depending on the model, these can include:
 
 - station/base temperature;
 - core temperature for the probes declared by the selected profile;
@@ -214,7 +219,7 @@ If you see `suspect_probe_100_plateau`, the station reported a suspicious platea
 
 ## Supported writes
 
-Local writes use LAN when available and BLE when the selected transport allows it.
+Local writes use LAN when available and BLE when both the selected transport and model profile allow it. INT-14S-BW, INT-12E-BW and INT-11I-B remain read-only in normal use.
 
 Expected commands:
 

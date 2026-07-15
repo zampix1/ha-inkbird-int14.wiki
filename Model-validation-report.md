@@ -25,6 +25,8 @@ Apri invece una Issue quando hai un comportamento riproducibile: una lettura sba
 - screenshot redatti della schermata sonda, se aiutano;
 - quale canale cambia quando scaldi punta, parte centrale e ambiente della probe;
 - quali temperature compaiono e quali restano sconosciute;
+- frequenza degli aggiornamenti e valore di `BLE fallback direct-read interval`, distinguendo notifiche spontanee e letture dirette;
+- durata approssimativa della sessione BLE, motivo disconnessione e tempo necessario alla riconnessione;
 - stato batteria/ricarica/sonde, soprattutto se resta sempre al 100%;
 - write provate: unita, backlight, target, timer, calibrazione;
 - log redatti solo se aiutano a capire il problema.
@@ -76,6 +78,8 @@ Open an Issue when the behavior is reproducible: wrong reading, repeatable write
 - redacted screenshots of the probe screen, if useful;
 - which channel changes when you heat the tip, middle/body and ambient section of the probe;
 - which temperatures populate and which stay unknown;
+- update frequency and the `BLE fallback direct-read interval` value, separating unsolicited notifications from direct reads;
+- approximate BLE session duration, disconnect reason and reconnect delay;
 - battery/charging/probe state, especially repeated 100% values;
 - writes tested: unit, backlight, target, timer, calibration;
 - redacted logs only when they help explain the issue.

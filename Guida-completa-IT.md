@@ -13,11 +13,14 @@ In pratica:
 - INT-14-BW: testato;
 - INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
 - INT-14S-BW: community-validated BLE read-only, con 20 temperature live (4 food + ambiente per ciascuna delle 4 probe);
-- INT-12E, INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma non ancora portati come lettura live affidabile.
+- INT-12E-BW: community-validated BLE read-only, con 10 temperature live (4 food + ambiente per ciascuna delle 2 probe), disponibile nella prerelease `v0.2.6`;
+- INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma senza letture live validate.
 
 Nota INT-11I-B: un report community di Dmitry/dskudrin ha validato la lettura BLE come dispositivo GATT-poll. `ff01` espone una temperatura sonda in Fahrenheit centesimi little-endian; `2a19` espone due byte batteria, prima base/booster e poi sonda. Per ora resta read-only: niente write finche' non vengono validati su hardware.
 
-Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate condivise da un utente reale. Le letture sono abilitate in beta, ma i controlli non lo sono: niente target, timer, calibrazione, unita o display. Anche Tuya LAN e cloud restano spenti per questo profilo.
+Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate e prove controllate condivise da un utente reale. Le 20 temperature read-only sono disponibili nella versione stabile. Controlli normali, Tuya LAN e cloud restano spenti. La prerelease `v0.2.6` contiene due pulsanti diagnostici C/F, disabilitati di default, per un test di scrittura piccolo e reversibile: non sono supporto write generale.
+
+Nota INT-12E-BW: le notifiche aggiornano normalmente le temperature circa ogni tre secondi. L'intervallo configurabile da 5 a 300 secondi governa solo le letture dirette di recupero e non rallenta le notifiche valide. La station puo chiudere ogni sessione BLE dopo circa 30 secondi con motivo `0x13`; l'integrazione si riconnette automaticamente. `Food 4` e' confermato come canale della punta su entrambe le probe, mentre la posizione fisica di `Food 1-3` deve ancora essere mappata. LAN, cloud, write e stati di protocollo restano disabilitati.
 
 La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 
@@ -71,9 +74,11 @@ Serve pero' che Home Assistant riesca a vedere la station:
 
 Se il rack/server e' lontano dalla cucina/barbecue, un ESPHome Bluetooth proxy vicino al termometro spesso e' piu' utile del dongle USB nel server.
 
+I profili con sessione GATT continua mostrano anche `BLE fallback direct-read interval` in setup, reconfigure e opzioni. Lascialo a 10 secondi salvo debug: e' una lettura di sicurezza, non un limite agli aggiornamenti ricevuti via notifica.
+
 ## Autenticazione BLE
 
-Le sessioni BLE eseguono un challenge/response locale prima di snapshot e readback dei comandi.
+Le sessioni BLE della famiglia INT-14 eseguono un challenge/response locale prima di snapshot e readback dei comandi. INT-11I-B e INT-12E-BW usano invece letture GATT dirette specifiche, quindi non tutti i profili espongono gli stessi diagnostici di autenticazione.
 
 Questo non usa credenziali utente. Serve solo a portare la sessione BLE nello stato atteso dalla station.
 
@@ -168,7 +173,7 @@ Usa la scelta piu' sensata. Se LAN e' configurata, tende a usare LAN per non ten
 
 `BLE only`
 
-Forza BLE per snapshot e comandi locali supportati. Utile per test o quando vuoi verificare la parte Bluetooth.
+Forza il percorso BLE. In base al profilo puo significare snapshot e comandi locali supportati oppure una sessione GATT continua e read-only. Su INT-12E-BW le notifiche vengono applicate subito e l'intervallo di lettura diretta e' solo un recupero.
 
 `Wi-Fi LAN only`
 
@@ -180,7 +185,7 @@ Usa solo lo storico cloud sperimentale e read-only, se configurato.
 
 ## Entita' principali
 
-L'integrazione espone normalmente:
+L'integrazione espone solo le entita sensate per il profilo scelto. In base al modello possono esserci:
 
 - temperatura station/base;
 - temperatura core delle sonde previste dal profilo;
@@ -214,7 +219,7 @@ Se vedi `suspect_probe_100_plateau`, significa che la station ha riportato un pl
 
 ## Scritture supportate
 
-Le scritture locali usano LAN quando disponibile e BLE quando il trasporto lo consente.
+Le scritture locali usano LAN quando disponibile e BLE quando sia il trasporto sia il profilo modello lo consentono. INT-14S-BW, INT-12E-BW e INT-11I-B restano read-only nell'uso normale.
 
 Comandi previsti:
 
