@@ -12,9 +12,12 @@ In pratica:
 
 - INT-14-BW: testato;
 - INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
-- INT-14S, INT-12E, INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma non ancora portati come lettura live affidabile.
+- INT-14S-BW: sperimentale BLE read-only, con 20 temperature live (4 food + ambiente per ciascuna delle 4 probe);
+- INT-12E, INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma non ancora portati come lettura live affidabile.
 
 Nota INT-11I-B: un report community di Dmitry/dskudrin ha validato la lettura BLE come dispositivo GATT-poll. `ff01` espone una temperatura sonda in Fahrenheit centesimi little-endian; `2a19` espone due byte batteria, prima base/booster e poi sonda. Per ora resta read-only: niente write finche' non vengono validati su hardware.
+
+Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate condivise da un utente reale. Le letture sono abilitate in beta, ma i controlli non lo sono: niente target, timer, calibrazione, unita o display. Anche Tuya LAN e cloud restano spenti per questo profilo.
 
 La pagina [[Profili modello|Profili-modello]] tiene la lista aggiornata.
 

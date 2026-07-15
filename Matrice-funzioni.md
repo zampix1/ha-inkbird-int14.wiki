@@ -23,7 +23,8 @@
 | Cloud write | Non supportato | Nessuno | Non previsto nel candidate pubblico |
 | Cloud history DP109 | Sperimentale, read-only | Cloud | Disabilitato di default |
 | ESPHome BLE proxy | Documentato, non richiesto | BLE proxy HA | Non e' un repo separato |
-| INT-14S/12E/11S/31/33 | Esposti solo come catalogati | Config flow | Layout atteso presente, nessun parser live o write finche non arrivano catture |
+| INT-14S-BW | Sperimentale, read-only | BLE | 20 canali live; niente LAN/cloud/write |
+| INT-12E/11S/31/33 | Esposti solo come catalogati | Config flow | Layout atteso presente, nessun parser live o write finche non arrivano catture |
 | INT-22/54 e varianti | Catalogati, non esposti | Nessuno | Servono catture/prove prima del config flow |
 
 ## English
@@ -49,5 +50,6 @@
 | Cloud write | Not supported | None | Not part of the public candidate |
 | Cloud history DP109 | Experimental, read-only | Cloud | Disabled by default |
 | ESPHome BLE proxy | Documented, not required | HA BLE proxy | Not published as a separate repo |
-| INT-14S/12E/11S/31/33 | Exposed as cataloged only | Config flow | Expected layout present, no live parser or writes until captures exist |
+| INT-14S-BW | Experimental, read-only | BLE | 20 live channels; no LAN/cloud/write |
+| INT-12E/11S/31/33 | Exposed as cataloged only | Config flow | Expected layout present, no live parser or writes until captures exist |
 | INT-22/54 and variants | Cataloged, not exposed | None | Needs captures/testing before setup flow exposure |

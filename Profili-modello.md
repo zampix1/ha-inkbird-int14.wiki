@@ -18,7 +18,7 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 | `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | testato |
 | `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | sperimentale |
 | `ing14` | `ING14` | 4 | 8 | 8 | sperimentale |
-| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 0 | catalogato, non ancora live |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | sperimentale, BLE read-only |
 | `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | sperimentale |
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | sperimentale |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | sperimentale |
@@ -39,6 +39,8 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 - INT-11S-B: 1 probe, 4 canali food + ambiente.
 
 INT-11I-B non riusa il payload INT-14 da 18 byte. Dal report community di Dmitry/dskudrin viene letto come GATT-poll: `ff01` contiene una temperatura sonda in Fahrenheit centesimi little-endian, `2a19` contiene batteria base/booster e batteria sonda. Le write restano disabilitate.
+
+INT-14S-BW ha ora un parser BLE sperimentale validato con una cattura community reale. Ogni probe espone `Food 1`, `Food 2`, `Food 3`, `Food 4` e `Ambient`: in totale 20 entita temperatura live. Nel frame esiste anche `Internal`, un valore aggregato separato che conserviamo nei diagnostici ma non contiamo come sesto sensore fisico. Per questo profilo Wi-Fi/Tuya LAN, cloud e tutte le write restano disabilitati.
 
 Questi layout arrivano dalle definizioni modello dell'app vendor. Sono sufficienti per modellare la forma attesa, non per dichiarare supporto live. Per leggere davvero quei canali servono frame BLE, DP Tuya LAN o storico cloud validati su hardware reale.
 
@@ -83,7 +85,7 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 | `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | tested |
 | `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | experimental |
 | `ing14` | `ING14` | 4 | 8 | 8 | experimental |
-| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 0 | cataloged, no live reads yet |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | experimental, read-only BLE |
 | `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | experimental |
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | experimental |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | experimental |
@@ -104,6 +106,8 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 - INT-11S-B: 1 probe, 4 food channels + ambient.
 
 INT-11I-B does not reuse the INT-14 18-byte payload. Based on Dmitry/dskudrin's community report it is handled as a GATT-poll device: `ff01` contains one probe temperature in little-endian Fahrenheit hundredths, and `2a19` contains base/booster battery and probe battery. Writes remain disabled.
+
+INT-14S-BW now has an experimental BLE parser validated with a real community capture. Each probe exposes `Food 1`, `Food 2`, `Food 3`, `Food 4` and `Ambient`, for 20 live temperature entities in total. The frame also carries a separate `Internal` aggregate; it is retained in diagnostics but is not counted as a sixth physical sensor. Wi-Fi/Tuya LAN, cloud and every write remain disabled for this profile.
 
 These layouts come from vendor app model definitions. They are enough to model the expected shape, not enough to claim live support. Real support needs validated BLE frames, Tuya LAN DPs or cloud history mapping from hardware.
 
