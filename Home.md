@@ -9,6 +9,7 @@ Modern INT probes can expose multiple temperature channels per physical probe. T
 ## Italiano
 
 - [[Guida completa IT|Guida-completa-IT]]
+- [[Dashboard INT-12E-BW|Dashboard-INT12E]]
 - [[Profili modello|Profili-modello]]
 - [[Report validazione modello|Model-validation-report]]
 - [[Matrice funzioni|Matrice-funzioni]]
@@ -29,6 +30,7 @@ Per bug riproducibili usa Issues:
 ## English
 
 - [[Complete guide EN|Complete-guide-EN]]
+- [[INT-12E-BW dashboard|Dashboard-INT12E]]
 - [[Model profiles|Profili-modello]]
 - [[Model validation report|Model-validation-report]]
 - [[Feature matrix|Matrice-funzioni]]
