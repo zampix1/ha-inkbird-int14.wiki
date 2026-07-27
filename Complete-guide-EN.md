@@ -165,6 +165,12 @@ These values are private and must not be posted in public issues or screenshots.
 
 LAN is useful for stable polling when the station is connected to Wi-Fi. In `Auto`, the integration prefers LAN when the LAN configuration is complete.
 
+### Important note for INT-14S-BW
+
+Do not select the INT-14-BW profile for an INT-14S-BW just to enable Wi-Fi. The connection can succeed, but the two stations do not use the same temperature payload. Home Assistant may then show impossible values such as 800 C, negative hundreds or a base temperature in the thousands. Those are decoding errors, not calibration problems.
+
+The `v0.2.6-beta.6` prerelease adds **Capture Read-Only LAN Diagnostics** to the correct INT-14S-BW profile. It is only a data-collection tool for finishing the model-specific LAN parser: it does not create LAN temperature entities and does not send setting writes.
+
 ## Transport modes
 
 `Auto`
