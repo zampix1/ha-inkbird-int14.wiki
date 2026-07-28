@@ -104,6 +104,22 @@ Check:
 
 If the plateau remains while probes are in use, open a Discussion with redacted logs.
 
+## IT - Vedo vecchie entita o controlli non disponibili
+
+Se la stessa voce dell'integrazione e' stata configurata prima con un profilo diverso, Home Assistant puo conservare nel registro le vecchie entita anche se il nuovo profilo non le crea piu. Per esempio, passando da INT-14-BW a INT-14S-BW potevano restare visibili temperature `Internal`, target, timer, calibrazioni e stati non ancora mappati.
+
+Da `v0.2.6-beta.8` l'integrazione rimuove automaticamente solo i vecchi ID che sono incompatibili con il profilo selezionato. Le temperature valide, batterie, trasporto e diagnostiche conservano i loro ID. Aggiorna, riavvia Home Assistant e riapri la pagina del dispositivo.
+
+Il numero di elementi eliminati compare nel file diagnostico come `stale_entity_registry_entries_removed`. Le diagnostiche avanzate disabilitate di default restano disponibili e non indicano un errore.
+
+## EN - Old or unavailable entities are still visible
+
+If the same integration entry was previously configured with another profile, Home Assistant may retain the old entities in its registry even after the new profile stops creating them. For example, changing from INT-14-BW to INT-14S-BW could leave old `Internal` temperatures, target, timer, calibration and unmapped state entities behind.
+
+Starting with `v0.2.6-beta.8`, the integration automatically removes only known IDs that are incompatible with the selected profile. Valid temperatures, batteries, transport and diagnostics keep their IDs. Update, restart Home Assistant and reopen the device page.
+
+The downloaded diagnostics report the number removed as `stale_entity_registry_entries_removed`. Advanced diagnostics that remain disabled by default are intentional and do not indicate a fault.
+
 ## IT - Dopo update HACS non cambia nulla
 
 Dopo aver aggiornato un custom component devi riavviare Home Assistant. Un semplice reload spesso non ricarica codice Python gia' importato.

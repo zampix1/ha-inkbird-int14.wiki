@@ -169,7 +169,7 @@ LAN is useful for stable polling when the station is connected to Wi-Fi. In `Aut
 
 Do not select the INT-14-BW profile for an INT-14S-BW just to enable Wi-Fi. The connection can succeed, but the two stations do not use the same temperature payload. Home Assistant may then show impossible values such as 800 C, negative hundreds or a base temperature in the thousands. Those are decoding errors, not calibration problems.
 
-The beta.6 diagnostic confirmed the model-specific format. `v0.2.6-beta.7` now reads INT-14S DP109 temperatures under the correct profile, verifies their CRC and updates the 20 temperature entities. It still sends no setting writes and ignores unvalidated battery, state, target, timer and calibration DPs.
+The beta.6 diagnostic confirmed the model-specific format. `v0.2.6-beta.7` now reads INT-14S DP109 temperatures under the correct profile, verifies their CRC and updates the 20 temperature entities. A real beta.7 Home Assistant report confirmed station and undocked-probe readings. Beta.8 also removes stale INT-14-BW entities left in Home Assistant after a previous profile change. It still sends no setting writes and ignores unvalidated battery, state, target, timer and calibration DPs.
 
 ## Transport modes
 
