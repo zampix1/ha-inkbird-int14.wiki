@@ -12,13 +12,13 @@ In pratica:
 
 - INT-14-BW: testato;
 - INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
-- INT-14S-BW: community-validated BLE read-only, con 20 temperature live (4 food + ambiente per ciascuna delle 4 probe);
+- INT-14S-BW: BLE read-only validato dalla community e temperature Tuya LAN read-only sperimentali (4 food + ambiente per ciascuna delle 4 probe);
 - INT-12E-BW: community-validated BLE read-only, con 10 temperature live (4 food + ambiente per ciascuna delle 2 probe), disponibile nella prerelease `v0.2.6`;
 - INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma senza letture live validate.
 
 Nota INT-11I-B: un report community di Dmitry/dskudrin ha validato la lettura BLE come dispositivo GATT-poll. `ff01` espone una temperatura sonda in Fahrenheit centesimi little-endian; `2a19` espone due byte batteria, prima base/booster e poi sonda. Per ora resta read-only: niente write finche' non vengono validati su hardware.
 
-Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate e prove controllate condivise da un utente reale. Le 20 temperature read-only sono disponibili nella versione stabile. Controlli normali, Tuya LAN e cloud restano spenti. La prerelease `v0.2.6` contiene due pulsanti diagnostici C/F, disabilitati di default, per un test di scrittura piccolo e reversibile: non sono supporto write generale.
+Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate e prove controllate condivise da utenti reali. Le 20 temperature BLE read-only sono disponibili nella versione stabile. `v0.2.6-beta.7` aggiunge le temperature Tuya LAN read-only sperimentali dal DP109, protette da verifica CRC. Batterie/stati/impostazioni LAN, cloud e controlli normali restano spenti. La prerelease contiene anche due pulsanti diagnostici C/F, disabilitati di default, per un piccolo esperimento di scrittura BLE: non sono supporto write generale.
 
 Nota INT-12E-BW: le notifiche aggiornano normalmente le temperature circa ogni tre secondi. L'intervallo configurabile da 5 a 300 secondi governa solo le letture dirette di recupero e non rallenta le notifiche valide. La station puo chiudere ogni sessione BLE dopo circa 30 secondi con motivo `0x13`; l'integrazione si riconnette automaticamente. `Food 4` e' confermato come canale della punta su entrambe le probe, mentre la posizione fisica di `Food 1-3` deve ancora essere mappata. LAN, cloud, write e stati di protocollo restano disabilitati.
 
@@ -169,7 +169,7 @@ La LAN e' utile per polling stabile quando la station e' connessa al Wi-Fi. In `
 
 Non selezionare il profilo INT-14-BW su una INT-14S-BW solo per abilitare il Wi-Fi. La connessione puo anche riuscire, ma le due station non usano lo stesso payload temperatura. Home Assistant puo quindi mostrare valori impossibili come 800 C, centinaia di gradi sotto zero o una temperatura base nell'ordine delle migliaia. Sono errori di decodifica, non problemi di calibrazione.
 
-La prerelease `v0.2.6-beta.6` aggiunge **Capture Read-Only LAN Diagnostics** al profilo corretto INT-14S-BW. Serve soltanto a raccogliere i dati necessari per completare il parser LAN specifico: non crea entita temperatura LAN e non invia scritture di configurazione.
+La diagnostica beta.6 ha confermato il formato specifico. `v0.2.6-beta.7` legge ora le temperature del DP109 usando il profilo corretto INT-14S-BW, verifica il CRC e aggiorna i 20 sensori temperatura. Non invia scritture e ignora i DP non ancora validati di batteria, stato, target, timer e calibrazione.
 
 ## Modalita' trasporto
 
