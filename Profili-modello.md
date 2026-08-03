@@ -18,7 +18,7 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 | `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | testato |
 | `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | sperimentale |
 | `ing14` | `ING14` | 4 | 8 | 8 | sperimentale |
-| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | community-validated, BLE + LAN temperature read-only |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | community-validated, BLE + LAN read-only |
 | `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | sperimentale |
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | sperimentale |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | sperimentale |
@@ -40,7 +40,7 @@ INT-14-BW resta il profilo testato. I modelli vicini entrano come sperimentali q
 
 INT-11I-B non riusa il payload INT-14 da 18 byte. Dal report community di Dmitry/dskudrin viene letto come GATT-poll: `ff01` contiene una temperatura sonda in Fahrenheit centesimi little-endian, `2a19` contiene batteria base/booster e batteria sonda. Le write restano disabilitate.
 
-INT-14S-BW ha un parser BLE community-validated grazie a prove su hardware reale. Ogni probe espone `Food 1`, `Food 2`, `Food 3`, `Food 4` e `Ambient`: in totale 20 entita temperatura live. Nel frame esiste anche `Internal`, un valore aggregato separato che conserviamo nei diagnostici ma non contiamo come sesto sensore fisico. La linea prerelease `v0.2.6` aggiunge le stesse temperature via Tuya LAN DP109 e le batterie via DP103, accettate solo dopo controllo lunghezza e CRC. Il parser dell'app conferma l'ordine DP103: station, sonde 1-4. Charging/stati/configurazioni LAN, cloud e tutte le write restano disabilitati.
+INT-14S-BW ha un parser BLE community-validated grazie a prove su hardware reale. Ogni probe espone `Food 1`, `Food 2`, `Food 3`, `Food 4` e `Ambient`: in totale 20 entita temperatura live. Nel frame esiste anche `Internal`, un valore aggregato separato che conserviamo nei diagnostici ma non contiamo come sesto sensore fisico. La linea prerelease `v0.2.6` aggiunge le stesse temperature via Tuya LAN DP109, le batterie via DP103 e la luminosita display via DP104. Temperature e batterie vengono accettate solo dopo controllo lunghezza e CRC. Il parser dell'app conferma l'ordine DP103: station, sonde 1-4; una cattura reale ha confermato DP104 con lo stesso 85% impostato sulla station. DP102 e' un flag online/aggiornamento dati, non il volume. Charging/configurazioni LAN, cloud e tutte le write restano disabilitati.
 
 INT-12E-BW ha un parser BLE read-only validato dalla community nella prerelease `v0.2.6`. Espone `Food 1-4` e `Ambient` per due probe, temperatura station e tre batterie GATT. Le notifiche aggiornano subito le entita; l'intervallo configurabile da 5 a 300 secondi serve solo per la lettura diretta di recupero. La station chiude normalmente la connessione dopo circa 30 secondi con motivo `0x13` e l'integrazione si riconnette. `Food 4` e' stato confermato come punta su entrambe le probe; la posizione fisica esatta di `Food 1-3` e' ancora da mappare. LAN, cloud, write e stati di protocollo restano spenti.
 
@@ -87,7 +87,7 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 | `int14_bw` | `INT-14-BW` | 4 | 8 | 8 | tested |
 | `int14_bw_wh` | `INT-14-BW_WH` | 4 | 8 | 8 | experimental |
 | `ing14` | `ING14` | 4 | 8 | 8 | experimental |
-| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | community-validated, read-only BLE + LAN temperatures |
+| `int14s_bw` | `INT-14S-BW` | 4 | 20 | 20 | community-validated, read-only BLE + LAN |
 | `int14p_bw` | `INT-14P-BW` | 4 | 8 | 8 | experimental |
 | `int12_bw` | `INT-12-BW` | 2 | 4 | 4 | experimental |
 | `int12i_bw` | `INT-12I-BW` | 2 | 4 | 4 | experimental |
@@ -109,7 +109,7 @@ INT-14-BW remains the tested profile. Related models are experimental when the p
 
 INT-11I-B does not reuse the INT-14 18-byte payload. Based on Dmitry/dskudrin's community report it is handled as a GATT-poll device: `ff01` contains one probe temperature in little-endian Fahrenheit hundredths, and `2a19` contains base/booster battery and probe battery. Writes remain disabled.
 
-INT-14S-BW has a community-validated BLE parser thanks to real-hardware testing. Each probe exposes `Food 1`, `Food 2`, `Food 3`, `Food 4` and `Ambient`, for 20 live temperature entities in total. The frame also carries a separate `Internal` aggregate; it is retained in diagnostics but is not counted as a sixth physical sensor. The `v0.2.6` prerelease line adds the same temperatures through Tuya LAN DP109 and batteries through DP103, accepted only after length and CRC validation. The app parser confirms DP103 order as station, then Probes 1-4. LAN charging/state/settings fields, cloud and every normal write remain disabled.
+INT-14S-BW has a community-validated BLE parser thanks to real-hardware testing. Each probe exposes `Food 1`, `Food 2`, `Food 3`, `Food 4` and `Ambient`, for 20 live temperature entities in total. The frame also carries a separate `Internal` aggregate; it is retained in diagnostics but is not counted as a sixth physical sensor. The `v0.2.6` prerelease line adds the same temperatures through Tuya LAN DP109, batteries through DP103 and display brightness through DP104. Temperature and battery payloads are accepted only after length and CRC validation. The app parser confirms DP103 order as station, then Probes 1-4; a real capture confirmed DP104 at the same 85% configured on the station. DP102 is an online/data-update flag, not sound volume. LAN charging/settings fields, cloud and every normal write remain disabled.
 
 INT-12E-BW has a community-validated read-only BLE parser in the `v0.2.6` prerelease line. It exposes `Food 1-4` and `Ambient` for two probes, station temperature and three GATT battery values. Notifications update entities immediately; the configurable 5-300 second interval controls only fallback direct reads. The station normally closes each connection after about 30 seconds with reason `0x13`, and the integration reconnects. `Food 4` is confirmed as the tip on both probes; the exact physical order of `Food 1-3` still needs mapping. LAN, cloud, writes and protocol-state entities remain disabled.
 
