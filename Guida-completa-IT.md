@@ -13,12 +13,12 @@ In pratica:
 - INT-14-BW: testato;
 - INT-14P, INT-12, INT-12I e INT-11I: sperimentali;
 - INT-14S-BW: BLE read-only validato dalla community e temperature Tuya LAN read-only sperimentali (4 food + ambiente per ciascuna delle 4 probe);
-- INT-12E-BW: community-validated BLE read-only, con 10 temperature live (4 food + ambiente per ciascuna delle 2 probe), disponibile nella prerelease `v0.2.6`;
+- INT-12E-BW: BLE read-only validato dalla community, con 10 temperature live (4 food + ambiente per ciascuna delle 2 probe), incluso nelle versioni stabili dalla `v0.2.6`;
 - INT-11P, INT-11S, INT-31 e INT-33: catalogati, con layout sonde/canali atteso ma senza letture live validate.
 
 Nota INT-11I-B: un report community di Dmitry/dskudrin ha validato la lettura BLE come dispositivo GATT-poll. `ff01` espone una temperatura sonda in Fahrenheit centesimi little-endian; `2a19` espone due byte batteria, prima base/booster e poi sonda. Per ora resta read-only: niente write finche' non vengono validati su hardware.
 
-Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate e prove controllate condivise da utenti reali. Le 20 temperature BLE read-only sono disponibili nella versione stabile. La linea prerelease `v0.2.6` aggiunge le temperature Tuya LAN dal DP109, le batterie station/sonde dal DP103 e la luminosita display dal DP104. I payload temperatura e batteria vengono accettati solo dopo verifica CRC. La scrittura LAN del target food alto della beta.11 e' validata dalla community. La beta.13 aggiunge i test serializzati e disabilitati di default per food alto/basso e ambiente alto/basso, sostituendo la beta.12. Charging/stati, cloud e tutte le impostazioni non correlate restano spenti.
+Nota INT-14S-BW: il parser BLE e' nato da diagnostiche autenticate e prove controllate condivise dai proprietari. Le versioni stabili includono le 20 temperature BLE read-only e le letture Tuya LAN sperimentali: temperature DP109, batterie station/sonde DP103 e luminosita display DP104. I payload temperatura e batteria vengono accettati solo dopo verifica CRC. La scrittura LAN del target food alto di Probe 1 e' validata dalla community. Sono inclusi anche i test serializzati, disabilitati di default, per food alto/basso e ambiente alto/basso introdotti durante le beta. Charging/stati, cloud e impostazioni non correlate restano disabilitati.
 
 Nota INT-12E-BW: le notifiche aggiornano normalmente le temperature circa ogni tre secondi. L'intervallo configurabile da 5 a 300 secondi governa solo le letture dirette di recupero e non rallenta le notifiche valide. La station puo chiudere ogni sessione BLE dopo circa 30 secondi con motivo `0x13`; l'integrazione si riconnette automaticamente. `Food 4` e' confermato come canale della punta su entrambe le probe, mentre la posizione fisica di `Food 1-3` deve ancora essere mappata. LAN, cloud, write e stati di protocollo restano disabilitati.
 
@@ -49,18 +49,14 @@ Non ci sono write cloud. Non c'e' cloud live completo.
 
 ## Installazione HACS
 
-1. Apri HACS.
-2. Vai in Custom repositories.
-3. Aggiungi:
+Inkbird INT e' nel catalogo predefinito di HACS. Non serve aggiungere un repository personalizzato.
 
-```text
-https://github.com/zampix1/ha-inkbird-int14
-```
+1. Apri HACS e cerca **Inkbird INT**.
+2. Apri il risultato e scarica l'integrazione.
+3. Riavvia Home Assistant.
+4. Da **Impostazioni > Dispositivi e servizi > Aggiungi integrazione**, cerca **Inkbird INT** e scegli il modello esatto.
 
-4. Categoria: Integration.
-5. Installa.
-6. Riavvia Home Assistant.
-7. Aggiungi l'integrazione da Settings -> Devices & services.
+Se l'hai gia' installata, aggiorna da HACS e riavvia una volta. Conserva configurazione e pairing esistenti. La versione 0.2.7 corregge il crash delle opzioni e i reload sovrapposti; la 0.2.8 mantiene lo stesso codice con documentazione e immagini aggiornate.
 
 ## Configurazione BLE
 
@@ -173,7 +169,7 @@ La diagnostica beta.6 ha confermato il formato specifico. La beta.7 legge le tem
 
 ### Provare il target sonda su INT-14S-BW
 
-Installa la beta.13, riavvia Home Assistant e apri le entita dell'integrazione. Non usare la beta.12: i campi grezzi non impostati potevano apparire come `-17,8 C` e i controlli azionati rapidamente potevano sovrapporre lo stato diagnostico. Su una sonda non impegnata abilita i quattro controlli `Validate LAN Write`: Food High, Food Low, Ambient High e Ambient Low. Per Probe 1 usa nell'ordine 90 C, 10 C, 40 C e 5 C. Controlla la station dopo ogni valore. Alla fine scarica un solo file diagnostico: contiene la cronologia dei quattro tentativi serializzati. Smart Life non mostra i controlli cottura Inkbird, quindi la conferma visiva utile e' il display della station.
+Usa l'ultima versione stabile e apri le entita dell'integrazione. Le correzioni della beta.13 sono incluse: non serve installare una vecchia beta. Restano prove hardware facoltative, non normali controlli delle impostazioni. Su una sonda non impegnata abilita i quattro controlli `Validate LAN Write`: Food High, Food Low, Ambient High e Ambient Low. Per Probe 1 usa nell'ordine 90 C, 10 C, 40 C e 5 C. Controlla la station dopo ogni valore e ripristina le impostazioni precedenti quando hai finito. Alla fine scarica un solo file diagnostico: contiene la cronologia dei quattro tentativi serializzati. Smart Life non mostra i controlli cottura Inkbird, quindi la conferma visiva utile e' il display della station.
 
 Se il valore cambia, scarica la diagnostica dell'integrazione e comunica il risultato nella Discussion del modello. `confirmed_by_readback` significa che anche la station ha restituito lo stesso target; `awaiting_visual_confirmation` significa che il comando LAN e' stato accettato ma quel DP non e' tornato nella lettura successiva. Il controllo non usa il BLE come fallback.
 

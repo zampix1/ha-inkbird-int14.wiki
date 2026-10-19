@@ -13,12 +13,12 @@ In practice:
 - INT-14-BW: tested;
 - INT-14P, INT-12, INT-12I and INT-11I: experimental;
 - INT-14S-BW: community-validated read-only BLE and experimental read-only Tuya LAN temperatures (4 food + ambient for each of 4 probes);
-- INT-12E-BW: community-validated read-only BLE with 10 live temperatures (4 food + ambient for each of 2 probes), available in the `v0.2.6` prerelease line;
+- INT-12E-BW: community-validated read-only BLE with 10 live temperatures (4 food + ambient for each of 2 probes), available in stable releases since `v0.2.6`;
 - INT-11P, INT-11S, INT-31 and INT-33: cataloged, with expected probe/channel layout but no validated live reads yet.
 
 INT-11I-B note: a community report from Dmitry/dskudrin validated BLE as a GATT-poll device. `ff01` exposes one probe temperature in little-endian Fahrenheit hundredths; `2a19` exposes two battery bytes, base/booster first and probe second. It remains read-only for now: writes are disabled until validated on hardware.
 
-INT-14S-BW note: its BLE parser comes from authenticated diagnostics and controlled tests shared by real device owners. Its 20 read-only BLE temperatures are available in the stable integration. The `v0.2.6` prerelease line adds experimental Tuya LAN temperatures from DP109, station/probe batteries from DP103 and display brightness from DP104. Temperature and battery payloads are protected by CRC validation. The beta.11 LAN food-high target write is community validated. Beta.13 adds serialized, disabled-by-default food high/low and ambient high/low validation controls and supersedes beta.12. Charging/state fields, cloud and every unrelated setting remain disabled.
+INT-14S-BW note: its BLE parser comes from authenticated diagnostics and controlled tests shared by device owners. Stable releases include its 20 read-only BLE temperatures and experimental read-only Tuya LAN temperatures from DP109, station/probe batteries from DP103 and display brightness from DP104. Temperature and battery payloads are protected by CRC validation. The Probe 1 LAN food-high target write is community validated. The serialized, disabled-by-default food high/low and ambient high/low validation controls introduced during beta testing are also included. Charging/state fields, cloud and unrelated settings remain disabled.
 
 INT-12E-BW note: notifications normally update its temperatures roughly every three seconds. The configurable 5-300 second interval controls only fallback direct reads; it does not slow down valid notifications. The station has been observed closing each BLE session after about 30 seconds with reason `0x13`, and the integration reconnects automatically. Food 4 is confirmed as the tip channel on both probes, while the physical order of Food 1-3 still needs mapping. LAN, cloud, writes and protocol-state entities remain disabled.
 
@@ -49,18 +49,14 @@ There are no cloud writes. Full cloud live control is not supported.
 
 ## HACS installation
 
-1. Open HACS.
-2. Open Custom repositories.
-3. Add:
+Inkbird INT is in the default HACS catalog. No custom repository is needed.
 
-```text
-https://github.com/zampix1/ha-inkbird-int14
-```
+1. Open HACS and search for **Inkbird INT**.
+2. Open the result and download the integration.
+3. Restart Home Assistant.
+4. Add **Inkbird INT** from **Settings > Devices & services > Add integration**, then select your exact model.
 
-4. Category: Integration.
-5. Install.
-6. Restart Home Assistant.
-7. Add the integration from Settings -> Devices & services.
+For an existing installation, update through HACS and restart once. Keep your existing entry and pairing. Version 0.2.7 fixes the Options error and overlapping configuration reloads; version 0.2.8 carries the same runtime with refreshed documentation and images.
 
 ## BLE setup
 
@@ -173,7 +169,7 @@ The beta.6 diagnostic confirmed the model-specific format. Beta.7 reads INT-14S 
 
 ### Testing an INT-14S-BW probe target
 
-Install beta.13, restart Home Assistant and open the integration entities. Do not use beta.12: unset raw fields could appear as `-17.8 C`, and rapidly triggered controls could overlap their diagnostic state. For one idle probe, enable its four `Validate LAN Write` controls: Food High, Food Low, Ambient High and Ambient Low. A useful sequence for Probe 1 is 90 C, 10 C, 40 C and 5 C in that order. Check the station after each value. Download one integration diagnostics file at the end; it contains a short history of all four serialized attempts. Smart Life does not show Inkbird's cooking controls, so use the station display as the visual confirmation.
+Use the latest stable release and open the integration entities. The beta.13 fixes are included; there is no need to install an old beta. These remain optional hardware tests, not normal settings controls. For one idle probe, enable its four `Validate LAN Write` controls: Food High, Food Low, Ambient High and Ambient Low. A useful sequence for Probe 1 is 90 C, 10 C, 40 C and 5 C in that order. Check the station after each value and restore its previous settings when finished. Download one integration diagnostics file at the end; it contains a short history of all four serialized attempts. Smart Life does not show Inkbird's cooking controls, so use the station display as the visual confirmation.
 
 If the value changes, download the integration diagnostics and report the result in the model Discussion. `confirmed_by_readback` means the station also returned the same target; `awaiting_visual_confirmation` means the LAN command was accepted but that DP was absent from the next read. The test never falls back to BLE.
 
