@@ -68,4 +68,4 @@ It is not trying to hide the rough edges. Battery values, BLE availability and s
 
 This project is not affiliated with Inkbird.
 
-Current stable release: **v0.2.8**. It refreshes the GitHub/HACS page and installation guides. Runtime support is unchanged from v0.2.7, which fixes Options and transport reconfiguration on current Home Assistant versions. INT-12E-BW support has been included in stable releases since v0.2.6.
+Current stable release: **v0.2.9**. It adds photos of the community-tested models to the GitHub/HACS page, alongside the refreshed installation guides from v0.2.8. Runtime support is unchanged from v0.2.7, which fixes Options and transport reconfiguration on current Home Assistant versions. INT-12E-BW support has been included in stable releases since v0.2.6.

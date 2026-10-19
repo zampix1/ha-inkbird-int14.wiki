@@ -56,7 +56,7 @@ Inkbird INT is in the default HACS catalog. No custom repository is needed.
 3. Restart Home Assistant.
 4. Add **Inkbird INT** from **Settings > Devices & services > Add integration**, then select your exact model.
 
-For an existing installation, update through HACS and restart once. Keep your existing entry and pairing. Version 0.2.7 fixes the Options error and overlapping configuration reloads; version 0.2.8 carries the same runtime with refreshed documentation and images.
+For an existing installation, update through HACS and restart once. Keep your existing entry and pairing. Version 0.2.7 fixes the Options error and overlapping configuration reloads; versions 0.2.8 and 0.2.9 carry the same runtime with refreshed documentation and product photos. The model gallery keeps community-validated and experimental support clearly labeled.
 
 ## BLE setup
 

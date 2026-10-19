@@ -56,7 +56,7 @@ Inkbird INT e' nel catalogo predefinito di HACS. Non serve aggiungere un reposit
 3. Riavvia Home Assistant.
 4. Da **Impostazioni > Dispositivi e servizi > Aggiungi integrazione**, cerca **Inkbird INT** e scegli il modello esatto.
 
-Se l'hai gia' installata, aggiorna da HACS e riavvia una volta. Conserva configurazione e pairing esistenti. La versione 0.2.7 corregge il crash delle opzioni e i reload sovrapposti; la 0.2.8 mantiene lo stesso codice con documentazione e immagini aggiornate.
+Se l'hai gia' installata, aggiorna da HACS e riavvia una volta. Conserva configurazione e pairing esistenti. La versione 0.2.7 corregge il crash delle opzioni e i reload sovrapposti; le versioni 0.2.8 e 0.2.9 mantengono lo stesso codice con documentazione e foto dei prodotti aggiornate. La galleria distingue i modelli validati dalla community da quelli ancora sperimentali.
 
 ## Configurazione BLE
 
