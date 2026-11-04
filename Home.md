@@ -14,6 +14,7 @@ Modern INT probes can expose multiple temperature channels per physical probe. T
 
 ## Italiano
 
+- [Cook Control: installazione e aggiornamento](https://github.com/zampix1/ha-inkbird-int14/blob/main/examples/cook_control/README.it.md)
 - [[Guida completa IT|Guida-completa-IT]]
 - [[Dashboard INT-12E-BW|Dashboard-INT12E]]
 - [[Profili modello|Profili-modello]]
@@ -35,6 +36,7 @@ Per bug riproducibili usa Issues:
 
 ## English
 
+- [Cook Control: installation and upgrades](https://github.com/zampix1/ha-inkbird-int14/blob/main/examples/cook_control/README.md)
 - [[Complete guide EN|Complete-guide-EN]]
 - [[INT-12E-BW dashboard|Dashboard-INT12E]]
 - [[Model profiles|Profili-modello]]
@@ -68,4 +70,29 @@ It is not trying to hide the rough edges. Battery values, BLE availability and s
 
 This project is not affiliated with Inkbird.
 
-Current stable release: **v0.2.9**. It adds photos of the community-tested models to the GitHub/HACS page, alongside the refreshed installation guides from v0.2.8. Runtime support is unchanged from v0.2.7, which fixes Options and transport reconfiguration on current Home Assistant versions. INT-12E-BW support has been included in stable releases since v0.2.6.
+## Cook Control
+
+Cook Control 1.1.0 lets you choose an **INT-14-BW or IHT-2PB** already configured
+in Home Assistant. INT shows four food/ambient probes; IHT shows its built-in tip
+and two wired probes, through the separate IHT integration. Echo announcements
+use Alexa Media Player. LG TV alerts are silent text popups.
+
+It follows one cook at a time. A confirmed switch to another thermometer clears
+the old HA targets and disarms alerts; upgrading with the same device keeps your
+settings. The dashboard does not write the thermometer's own alarms.
+
+[Download Cook Control 1.1.0](https://github.com/zampix1/ha-inkbird-int14/releases/download/v0.2.11-beta.4/inkbird-cook-control-1.1.0.zip).
+This is an optional manual package, not something HACS installs automatically.
+It also works with the stable integration: you do not need to install the
+Bluetooth beta just because the ZIP is attached to that release.
+
+La [guida italiana](https://github.com/zampix1/ha-inkbird-int14/blob/main/examples/cook_control/README.it.md)
+spiega dove copiare i file e come aggiornare senza perdere le impostazioni.
+Il selettore segue una sola cottura: cambiare termometro richiede conferma e
+azzera le vecchie soglie HA. Un normale aggiornamento le conserva.
+
+Current stable integration: **v0.2.10**. It introduced the optional INT-14-BW
+dashboard. **v0.2.11-beta.4** publishes Cook Control 1.1.0 alongside the ongoing
+INT-12-BW / INT-11I-B Bluetooth tests; it does not promote those reconnect changes
+to stable. See the [release notes](https://github.com/zampix1/ha-inkbird-int14/releases)
+and [dashboard test results](https://github.com/zampix1/ha-inkbird-int14/blob/main/examples/cook_control/VALIDATION.md).
