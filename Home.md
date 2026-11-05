@@ -72,7 +72,7 @@ This project is not affiliated with Inkbird.
 
 ## Cook Control
 
-Cook Control 1.2.0 uses **INT-14-BW and multiple IHT-2PB thermometers together**.
+Cook Control 1.2.1 uses **INT-14-BW and multiple IHT-2PB thermometers together**.
 Each keeps its own targets, food names and alerts. INT shows four food/ambient
 probes; each IHT has its built-in tip and two wired probes, through the separate
 IHT integration. Echo announcements use Alexa Media Player; LG alerts are silent
@@ -82,7 +82,7 @@ Switching thermometer changes only the view. Cooks and reminders continue on
 the other devices. History keeps named sessions, graphs, target changes and
 CSV/JSON exports. The dashboard does not write the thermometer's own alarms.
 
-[Download Cook Control 1.2.0](https://github.com/zampix1/ha-inkbird-int14/releases/download/v0.2.11/inkbird-cook-control-1.2.0.zip).
+[Download Cook Control 1.2.1 preview](https://github.com/zampix1/ha-inkbird-int14/releases/download/v0.2.12-rc.1/inkbird-cook-control-1.2.1.zip).
 This is an optional manual package, not something HACS installs automatically.
 It also works with the stable integration: you do not need to install the
 Bluetooth beta just because the ZIP is attached to that release.
@@ -94,8 +94,15 @@ gli avvisi. Nell'aggiornamento usa la nuova strategia `custom:inkbird-cook-contr
 evita di riaprire la vecchia interfaccia rimasta in memoria. La guida include
 anche i passaggi per chi vede ancora l'avviso di azzeramento della versione 1.1.0.
 
-Current stable integration: **v0.2.11**. It keeps the v0.2.10 thermometer runtime
-and publishes the optional Cook Control 1.2.0 bundle. Pending INT-12-BW /
+La 1.2.1 sostituisce lo ZIP 1.2.0, ritirato dopo l'audit. Sotto ogni sonda
+trovi stallo e riposo; gli invii Echo/TV hanno esiti separati e non bloccano
+le altre cotture. Le tue soglie e destinazioni vengono conservate.
+I test automatici e l'installazione su HA sono verificati; manca ancora la
+prova di superamento soglia sui tre termometri accesi con conferma Echo/TV.
+
+Current stable integration: **v0.2.11**. It keeps the v0.2.10 thermometer runtime.
+Its optional Cook Control 1.2.0 ZIP was withdrawn; use the 1.2.1 preview above.
+Pending INT-12-BW /
 INT-11I-B Bluetooth changes remain on the development branch, not this stable
 release. See the [release notes](https://github.com/zampix1/ha-inkbird-int14/releases)
 and [dashboard test results](https://github.com/zampix1/ha-inkbird-int14/blob/main/examples/cook_control/VALIDATION.md).
